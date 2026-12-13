@@ -1,0 +1,94 @@
+{
+  "repo_path": "C:\\Users\\theda\\.gemini\\antigravity\\scratch\\Proper-Motion-Brown-Dwarfs-and-Free-Floating-Planets",
+  "catalog_checks": {},
+  "bibtex_checks": {},
+  "library_reuse_checks": {
+    "pyproject_found": true,
+    "n_declared_dependencies": 12,
+    "pinned_astro_libraries": {
+      "archive_io": [
+        "astropy",
+        "astroquery"
+      ],
+      "orbital_solar": [],
+      "stats_diff": [
+        "jax"
+      ]
+    },
+    "unpinned_declared_astro_libraries": [],
+    "missing_from_pyproject_imports": [],
+    "reinvented_wheel_flags": [
+      {
+        "rule": "hand_rolled_spherical_sep",
+        "file": "scripts\\check_prior_discovery.py",
+        "line": 48,
+        "snippet": "def angular_sep_arcsec(",
+        "recommended_library": "astropy.coordinates.SkyCoord.separation",
+        "description": "Custom flat-sky angular separation helper detected; prefer `astropy.coordinates.SkyCoord.separation` / `spherical_offsets_to`."
+      }
+    ]
+  },
+  "static_code_flags": [],
+  "prose_results": [
+    {
+      "flagged_words": [],
+      "flagged_phrases": [],
+      "em_dashes": 11,
+      "sentence_count": 16,
+      "mean_sentence_words": 30.7,
+      "stdev_sentence_words": 19.3,
+      "duplicate_sentences": [],
+      "file_path": "README.md"
+    },
+    {
+      "flagged_words": [
+        [
+          17,
+          "DELVE"
+        ]
+      ],
+      "flagged_phrases": [],
+      "em_dashes": 4,
+      "sentence_count": 32,
+      "mean_sentence_words": 21.0,
+      "stdev_sentence_words": 5.3,
+      "duplicate_sentences": [],
+      "file_path": "docs\\acronyms.md"
+    },
+    {
+      "flagged_words": [
+        [
+          10,
+          "DELVE"
+        ]
+      ],
+      "flagged_phrases": [],
+      "em_dashes": 5,
+      "sentence_count": 11,
+      "mean_sentence_words": 36.5,
+      "stdev_sentence_words": 43.5,
+      "duplicate_sentences": [],
+      "file_path": "docs\\process.md"
+    },
+    {
+      "flagged_words": [],
+      "flagged_phrases": [],
+      "em_dashes": 4,
+      "sentence_count": 6,
+      "mean_sentence_words": 25.5,
+      "stdev_sentence_words": 12.3,
+      "duplicate_sentences": [],
+      "file_path": "docs\\results.md"
+    },
+    {
+      "flagged_words": [],
+      "flagged_phrases": [],
+      "em_dashes": 2,
+      "sentence_count": 6,
+      "mean_sentence_words": 41.2,
+      "stdev_sentence_words": 34.0,
+      "duplicate_sentences": [],
+      "file_path": "docs\\science.md"
+    }
+  ]
+}

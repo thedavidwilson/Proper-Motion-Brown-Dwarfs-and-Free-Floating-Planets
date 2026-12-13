@@ -1,0 +1,25 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Large data & local LLM / JAX / archive caches
+data/*.parquet
+data/*.fits
+data/*.fits.gz
+data/*.asdf
+data/*.h5
+data/*.hdf5
+data/.llm_cache.sqlite*
+data/.jax_cache/
+data/cache/archive_cache.sqlite*
+
+# Secrets & OS
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

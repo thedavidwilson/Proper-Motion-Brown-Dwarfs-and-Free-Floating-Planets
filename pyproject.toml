@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proper-motion-brown-dwarfs-and-free-floating-planets"
+version = "0.1.0"
+description = "Discovering halo T/Y brown dwarfs, free-floating planetary-mass objects, and wide ultracool companions by linking 7-16 year archival HST/VISTA/DECam imaging to Nancy Grace Roman Space Telescope WFI catalogs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "astrocut>=1.5.0",
+    "astropy>=6.0",
+    "astroquery>=0.4.7",
+    "google-genai>=3.5.0",
+    "httpx>=0.27",
+    "numpy>=1.26",
+    "polars>=1.0",
+    "roman-datamodels>=1.2.0",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+jax = [
+    "jax>=0.4.30",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
