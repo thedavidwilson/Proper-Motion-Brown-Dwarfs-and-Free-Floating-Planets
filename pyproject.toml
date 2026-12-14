@@ -7,7 +7,7 @@ name = "proper-motion-brown-dwarfs-and-free-floating-planets"
 version = "0.1.0"
 description = "Discovering halo T/Y brown dwarfs, free-floating planetary-mass objects, and wide ultracool companions by linking 7-16 year archival HST/VISTA/DECam imaging to Nancy Grace Roman Space Telescope WFI catalogs."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11,<3.14"
 dependencies = [
     "astrocut>=1.5.0",
     "astropy>=6.0",
