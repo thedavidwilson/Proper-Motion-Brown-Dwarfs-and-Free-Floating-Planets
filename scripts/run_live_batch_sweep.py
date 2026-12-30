@@ -116,37 +116,106 @@ def run_batch_sweep(
 
         try:
             band_dfs = [load_roman_l4_catalog(u, min_stellarity=0.80) for u in uris]
-            e2 = (
-                pl.concat(band_dfs, how="diagonal_relaxed")
-                if max_detectors > 1
-                else merge_roman_bands(band_dfs)
-            )
-            if e2.is_empty():
-                continue
-            ra_c = float(e2["ra_deg"].median())
-            dec_c = float(e2["dec_deg"].median())
-            survey = pick_archival_survey(ra_c, dec_c)
+            if max_detectors > 1:
+                # Per-detector affine registration & cross-matching to avoid detector-to-detector WCS scatter
+                valid_dets = [df for df in band_dfs if not df.is_empty()]
+                if not valid_dets:
+                    continue
+                all_e2 = pl.concat(valid_dets, how="diagonal_relaxed")
+                ra_c = float(all_e2["ra_deg"].median())
+                dec_c = float(all_e2["dec_deg"].median())
+                survey = pick_archival_survey(ra_c, dec_c)
+                e1_field = query_archival_cone(
+                    ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=18.0, survey=survey, cache=cache
+                )
+                gaia_status = "ok"
+                try:
+                    gaia = query_gaia_dr4_cone(
+                        ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=18.0, cache=cache
+                    )
+                except Exception as exc:
+                    gaia = pl.DataFrame()
+                    gaia_status = f"unavailable ({type(exc).__name__})"
 
-            e1 = query_archival_cone(
-                ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=8.0, survey=survey, cache=cache
-            )
-            gaia_status = "ok"
-            try:
-                gaia = query_gaia_dr4_cone(ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=8.0, cache=cache)
-            except Exception as exc:
-                gaia = pl.DataFrame()
-                gaia_status = f"unavailable ({type(exc).__name__})"
+                det_movers: list[pl.DataFrame] = []
+                total_tie = 0
+                sig_ra_list: list[float] = []
+                sig_dec_list: list[float] = []
+                null_sum = [0, 0, 0, 0]
+                for det_idx, det_df in enumerate(valid_dets):
+                    e1_reg, det_reg = register_local_wcs_frame(e1_field, det_df, affine=True)
+                    if det_reg.n_tie_sources < 10:
+                        continue
+                    total_tie += det_reg.n_tie_sources
+                    sig_ra_list.append(det_reg.sigma_sys_ra_mas)
+                    sig_dec_list.append(det_reg.sigma_sys_dec_mas)
+                    extra_sys = math.hypot(det_reg.sigma_sys_ra_mas, det_reg.sigma_sys_dec_mas) * 0.5
+                    m_det = crossmatch_two_epoch(e1_reg, det_df, extra_sys_mas=extra_sys)
+                    n_det = run_shifted_epoch_null_control(
+                        e1_reg, det_df, n_observed_movers=m_det.height, extra_sys_mas=extra_sys
+                    )
+                    for k in range(4):
+                        null_sum[k] += n_det.null_counts_by_shift[k]
+                    if not m_det.is_empty():
+                        det_movers.append(m_det.with_columns(pl.lit(det_idx + 1).alias("detector_idx")))
 
-            e1_reg, reg_stats = register_local_wcs_frame(e1, e2)
-            extra_sys = math.hypot(reg_stats.sigma_sys_ra_mas, reg_stats.sigma_sys_dec_mas) * 0.5
-            movers = crossmatch_two_epoch(e1_reg, e2, extra_sys_mas=extra_sys)
-            null_stats = run_shifted_epoch_null_control(
-                e1_reg,
-                e2,
-                n_observed_movers=movers.height,
-                extra_sys_mas=extra_sys,
-            )
-            null_gate_passed = null_stats.false_pairing_fraction <= max_fp_frac
+                movers = pl.concat(det_movers, how="diagonal_relaxed") if det_movers else pl.DataFrame()
+                mean_null = sum(null_sum) / 4.0
+                fp_frac = mean_null / max(movers.height, 1)
+                e2 = all_e2
+                e1 = e1_field
+                reg_stats_dict = {
+                    "n_tie_sources": total_tie,
+                    "n_detectors_registered": len(sig_ra_list),
+                    "median_sigma_sys_ra_mas": float(sorted(sig_ra_list)[len(sig_ra_list) // 2])
+                    if sig_ra_list
+                    else 0.0,
+                    "median_sigma_sys_dec_mas": float(sorted(sig_dec_list)[len(sig_dec_list) // 2])
+                    if sig_dec_list
+                    else 0.0,
+                    "model": "per_detector_affine_6param",
+                }
+                null_stats_dict = {
+                    "shift_arcsec": 30.0,
+                    "n_observed_movers": movers.height,
+                    "null_counts_by_shift": null_sum,
+                    "mean_null_movers": mean_null,
+                    "false_pairing_fraction": fp_frac,
+                }
+                null_gate_passed = fp_frac <= max_fp_frac
+            else:
+                e2 = merge_roman_bands(band_dfs)
+                if e2.is_empty():
+                    continue
+                ra_c = float(e2["ra_deg"].median())
+                dec_c = float(e2["dec_deg"].median())
+                survey = pick_archival_survey(ra_c, dec_c)
+
+                e1 = query_archival_cone(
+                    ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=8.0, survey=survey, cache=cache
+                )
+                gaia_status = "ok"
+                try:
+                    gaia = query_gaia_dr4_cone(
+                        ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=8.0, cache=cache
+                    )
+                except Exception as exc:
+                    gaia = pl.DataFrame()
+                    gaia_status = f"unavailable ({type(exc).__name__})"
+
+                e1_reg, reg_stats = register_local_wcs_frame(e1, e2)
+                extra_sys = math.hypot(reg_stats.sigma_sys_ra_mas, reg_stats.sigma_sys_dec_mas) * 0.5
+                movers = crossmatch_two_epoch(e1_reg, e2, extra_sys_mas=extra_sys)
+                null_stats = run_shifted_epoch_null_control(
+                    e1_reg,
+                    e2,
+                    n_observed_movers=movers.height,
+                    extra_sys_mas=extra_sys,
+                )
+                reg_stats_dict = asdict(reg_stats)
+                null_stats_dict = asdict(null_stats)
+                null_gate_passed = null_stats.false_pairing_fraction <= max_fp_frac
+
             classified = classify_substellar_candidates(match_cpm_hosts(movers, gaia))
             if not classified.is_empty():
                 classified = classified.with_columns(pl.lit(pid).alias("program_id"))
@@ -171,8 +240,8 @@ def run_batch_sweep(
                     "n_archival_sources": e1.height,
                     "n_gaia_sources": gaia.height,
                     "gaia_status": gaia_status,
-                    "registration": asdict(reg_stats),
-                    "null_control": asdict(null_stats),
+                    "registration": reg_stats_dict,
+                    "null_control": null_stats_dict,
                     "null_gate_passed": null_gate_passed,
                     "n_movers": movers.height,
                     "n_pass_candidates": n_pass,

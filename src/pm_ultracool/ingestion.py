@@ -513,7 +513,8 @@ def query_archival_cone(
                     "JAPERMAG3, HAPERMAG3, KSAPERMAG3, YAPERMAG3 "
                     "FROM safcat.VHS_CAT_V3 "
                     f"WHERE 1=CONTAINS(POINT('ICRS', RA2000, DEC2000), "
-                    f"CIRCLE('ICRS', {ra_deg:.6f}, {dec_deg:.6f}, {radius_deg:.6f}))"
+                    f"CIRCLE('ICRS', {ra_deg:.6f}, {dec_deg:.6f}, {radius_deg:.6f})) "
+                    "AND JMJD IS NOT NULL"
                 )
             with httpx.Client(timeout=30.0, follow_redirects=True) as client:
                 resp = client.get(

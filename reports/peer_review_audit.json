@@ -65,9 +65,9 @@
       "flagged_words": [],
       "flagged_phrases": [],
       "em_dashes": 38,
-      "sentence_count": 20,
-      "mean_sentence_words": 57.6,
-      "stdev_sentence_words": 75.2,
+      "sentence_count": 22,
+      "mean_sentence_words": 57.0,
+      "stdev_sentence_words": 73.8,
       "duplicate_sentences": [],
       "file_path": "docs\\results.md"
     },

@@ -1,6 +1,6 @@
 {
   "mode": "live_high_latitude_batch",
-  "generated_at_utc": "2026-12-30T03:08:52.942192+00:00",
+  "generated_at_utc": "2026-12-30T03:14:56.572923+00:00",
   "min_abs_b_deg": 25.0,
   "max_false_pairing_fraction": 0.15,
   "n_fields_attempted": 1,
@@ -21,31 +21,30 @@
       "center_dec_deg": -49.47959,
       "gal_b_deg": -48.43,
       "n_roman_point_sources": 27220,
-      "n_archival_sources": 2222,
-      "n_gaia_sources": 226,
+      "n_archival_sources": 5000,
+      "n_gaia_sources": 1199,
       "gaia_status": "ok",
       "registration": {
-        "n_tie_sources": 379,
-        "delta_ra_cosdec_mas": -175.64158108589422,
-        "delta_dec_mas": 17.79341049116882,
-        "sigma_sys_ra_mas": 80.13267569142407,
-        "sigma_sys_dec_mas": 122.41765356003748,
-        "model": "affine_6param"
+        "n_tie_sources": 878,
+        "n_detectors_registered": 12,
+        "median_sigma_sys_ra_mas": 71.62647813466587,
+        "median_sigma_sys_dec_mas": 100.10974710368392,
+        "model": "per_detector_affine_6param"
       },
       "null_control": {
         "shift_arcsec": 30.0,
-        "n_observed_movers": 269,
+        "n_observed_movers": 770,
         "null_counts_by_shift": [
-          371,
-          358,
-          364,
-          307
+          857,
+          948,
+          895,
+          965
         ],
-        "mean_null_movers": 350.0,
-        "false_pairing_fraction": 1.3011152416356877
+        "mean_null_movers": 916.25,
+        "false_pairing_fraction": 1.1899350649350648
       },
       "null_gate_passed": false,
-      "n_movers": 269,
+      "n_movers": 770,
       "n_pass_candidates": 0
     }
   ]
