@@ -1,0 +1,52 @@
+{
+  "mode": "synthetic_benchmark",
+  "generated_at_utc": "2026-12-30T02:09:56.661079+00:00",
+  "field_name": "ROMAN_WFI_HLWAS_BENCH_01",
+  "area_deg2": 0.2809,
+  "n_fields_indexed": 1,
+  "n_epoch1_sources": 538,
+  "n_epoch2_sources": 538,
+  "n_gaia_hosts": 14,
+  "injected_wcs_offset_mas": [
+    34.0,
+    -21.0
+  ],
+  "registration": {
+    "n_tie_sources": 525,
+    "delta_ra_cosdec_mas": 34.475016590596184,
+    "delta_dec_mas": -20.659704107922195,
+    "sigma_sys_ra_mas": 13.04706145084377,
+    "sigma_sys_dec_mas": 13.111560888208265
+  },
+  "null_control": {
+    "shift_arcsec": 30.0,
+    "n_observed_movers": 7,
+    "null_counts_by_shift": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_null_movers": 0.0,
+    "false_pairing_fraction": 0.0
+  },
+  "funnel": {
+    "stage1_overlap_fields": 1,
+    "stage2_high_snr_movers": 7,
+    "stage3_substellar_candidates": 5,
+    "stage4_vetted_candidates": 5
+  },
+  "injection_recovery": {
+    "n_injected_science_targets": 5,
+    "n_recovered_science_targets": 5,
+    "recall": 1.0,
+    "n_injected_contaminants": 3,
+    "n_contaminants_passed": 0
+  },
+  "artifacts": {
+    "candidates_csv": "data\\benchmark_candidates.csv",
+    "candidates_parquet": "data\\benchmark_candidates.parquet",
+    "cutout_manifest_json": "data\\benchmark_cutout_manifest.json",
+    "rpm_diagram_svg": "figures\\benchmark_rpm_diagram.svg"
+  }
+}

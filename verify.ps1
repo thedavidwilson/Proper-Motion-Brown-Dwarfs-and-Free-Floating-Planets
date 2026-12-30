@@ -24,11 +24,11 @@ function Invoke-UvRun([string[]]$CmdArgs) {
 
 $failures = @()
 
-Write-Host "`n=== 1/6: Unit & Regression Tests (pytest) ===" -ForegroundColor Cyan
+Write-Host "`n=== 1/7: Unit & Regression Tests (pytest) ===" -ForegroundColor Cyan
 Invoke-UvRun @("pytest", "-v")
 if ($LASTEXITCODE -ne 0) { $failures += "pytest" }
 
-Write-Host "`n=== 2/6: Ruff Static Lint ===" -ForegroundColor Cyan
+Write-Host "`n=== 2/7: Ruff Static Lint ===" -ForegroundColor Cyan
 $ruffCheck = Invoke-UvRun @("ruff", "check", "src", "scripts", "tests") 2>&1
 if ($LASTEXITCODE -eq 0) {
     Write-Host "Ruff lint: OK"
@@ -39,7 +39,7 @@ if ($LASTEXITCODE -eq 0) {
     $failures += "ruff"
 }
 
-Write-Host "`n=== 3/6: Acronym Coverage & Style Guardrails ===" -ForegroundColor Cyan
+Write-Host "`n=== 3/7: Acronym Coverage & Style Guardrails ===" -ForegroundColor Cyan
 $acronymScript = Join-Path $repoRoot "scripts\check_acronyms.py"
 if (Test-Path $acronymScript) {
     if ($StrictAcronyms) {
@@ -52,7 +52,7 @@ if (Test-Path $acronymScript) {
     Write-Host "Skipped: scripts\check_acronyms.py not found." -ForegroundColor Yellow
 }
 
-Write-Host "`n=== 4/6: Catalog-to-Docs Sync Check ===" -ForegroundColor Cyan
+Write-Host "`n=== 4/7: Catalog-to-Docs Sync Check ===" -ForegroundColor Cyan
 $syncScript = Join-Path $repoRoot "scripts\check_results_sync.py"
 if (Test-Path $syncScript) {
     if ($StrictSync) {
@@ -65,7 +65,16 @@ if (Test-Path $syncScript) {
     Write-Host "Skipped: scripts\check_results_sync.py not found." -ForegroundColor Yellow
 }
 
-Write-Host "`n=== 5/6: Scientific Prose Scanner ===" -ForegroundColor Cyan
+Write-Host "`n=== 5/7: Skydex Drafts Check (short_description <= 120 chars) ===" -ForegroundColor Cyan
+$skydexScript = Join-Path $repoRoot "scripts\check_skydex_drafts.py"
+if (Test-Path $skydexScript) {
+    Invoke-UvRun @("python", $skydexScript, "--repo", $repoRoot)
+    if ($LASTEXITCODE -ne 0) { $failures += "check_skydex_drafts" }
+} else {
+    Write-Host "Skipped: scripts\check_skydex_drafts.py not found." -ForegroundColor Yellow
+}
+
+Write-Host "`n=== 6/7: Scientific Prose Scanner ===" -ForegroundColor Cyan
 $localProseScanner = Join-Path $repoRoot "scripts\scan_prose.py"
 $globalProseScanner = Join-Path $HOME ".gemini\config\skills\scientific-prose-audit\scripts\scan_prose.py"
 $proseScanner = if (Test-Path $localProseScanner) { $localProseScanner } else { $globalProseScanner }
@@ -77,7 +86,7 @@ if (Test-Path $proseScanner) {
     foreach ($dir in @("docs", "paper")) {
         $fullDir = Join-Path $repoRoot $dir
         if (Test-Path $fullDir) {
-            $docTargets += Get-ChildItem -Path $fullDir -Include *.md, *.tex -File
+            $docTargets += Get-ChildItem -Path (Join-Path $fullDir "*") -Include *.md, *.tex -File
         }
     }
     foreach ($doc in $docTargets) {
@@ -89,12 +98,17 @@ if (Test-Path $proseScanner) {
     Write-Host "Skipped: scan_prose.py not found." -ForegroundColor Yellow
 }
 
-Write-Host "`n=== 6/6: Astro Peer-Reviewer Deterministic Audit ===" -ForegroundColor Cyan
+Write-Host "`n=== 7/7: Astro Peer-Reviewer Deterministic Audit ===" -ForegroundColor Cyan
 $peerReviewer = Join-Path $HOME ".gemini\antigravity\scratch\astro-peer-reviewer\scripts\run_peer_review.py"
+$peerReviewerPython = Join-Path $HOME ".gemini\antigravity\scratch\astro-peer-reviewer\.venv\Scripts\python.exe"
 if (Test-Path $peerReviewer) {
     New-Item -ItemType Directory -Force -Path (Join-Path $repoRoot "reports") | Out-Null
     $outJson = Join-Path $repoRoot "reports\peer_review_audit.json"
-    Invoke-UvRun @("python", $peerReviewer, "--repo", $repoRoot, "--out-json", $outJson)
+    if (Test-Path $peerReviewerPython) {
+        & $peerReviewerPython $peerReviewer --repo $repoRoot --out-json $outJson
+    } else {
+        Invoke-UvRun @("python", $peerReviewer, "--repo", $repoRoot, "--out-json", $outJson)
+    }
     if ($LASTEXITCODE -ne 0) { $failures += "astro-peer-reviewer" }
 } else {
     Write-Host "Skipped: astro-peer-reviewer not found at $peerReviewer" -ForegroundColor Yellow

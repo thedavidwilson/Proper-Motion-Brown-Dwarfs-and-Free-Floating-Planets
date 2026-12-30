@@ -18,11 +18,15 @@ Finding them outside a handful of nearby star-forming regions has been difficult
 
 ## Current Results
 
-> *Initial pipeline scaffold and multi-epoch kinematic / reduced-proper-motion kernel verified offline. Update this section with live counts as Roman commissioning and Core Community Survey sweeps complete.*
+<!-- sync-assert: data/benchmark_pipeline_summary.json:funnel.stage1_overlap_fields=1 -->
+<!-- sync-assert: data/benchmark_pipeline_summary.json:funnel.stage3_substellar_candidates=5 -->
+<!-- sync-assert: data/benchmark_pipeline_summary.json:injection_recovery.n_contaminants_passed=0 -->
 
-* **Overlapping archival + Roman WFI fields indexed:** *TBD* public programs on `s3://stpubdata/roman/public/` cross-matched against MAST, NOIRLab, and ESO catalogs
-* **High-proper-motion ultracool & CPM companion candidates:** *TBD* (see [Results](docs/results.md))
-* **Verification status:** Run `.\verify.ps1` locally to execute unit tests, linting, acronym checks, results-sync checks, prose scanning, and deterministic peer-review checks.
+> *End-to-end ingestion, local WCS registration, two-epoch cross-matching, shifted-epoch null control, Gaia DR4 CPM matching, and candidate vetting are verified on an offline injection-recovery benchmark (`ROMAN_WFI_HLWAS_BENCH_01`). Live commissioning and Core Community Survey sweeps will append observed fields using the same CLI and sync assertions.*
+
+* **Benchmark overlap field validated:** `1` synthetic *Roman* WFI × VISTA/HST field (`0.2809 deg²`, `538` sources per epoch, $\Delta t = 12.0\text{ yr}$), recovering the injected `(+34, -21) mas` WCS offset to `< 0.5 mas`
+* **Injection-recovery & null control:** `5 / 5` substellar targets recovered (`100%` recall across T8, Y1, halo subdwarf, FFP analog, and CPM companion), `0 / 3` contaminants passed, and `0.00` false-pairing rate across four $\pm 30''$ shifted-epoch null controls (see [Results](docs/results.md))
+* **Verification status:** Run `.\verify.ps1` locally to execute all 14 unit/integration tests, ruff lint, acronym checks, catalog-to-docs sync checks, prose scanning, and deterministic peer-review checks.
 
 ---
 
@@ -30,6 +34,7 @@ Finding them outside a handful of nearby star-forming regions has been difficult
 
 ```powershell
 uv sync --all-extras
+uv run python -m pm_ultracool.pipeline --mode benchmark --out-dir data --figures-dir figures
 .\verify.ps1
 ```
 
@@ -37,8 +42,9 @@ uv sync --all-extras
 
 ## Explore the Project
 
-* **[Detailed Results & Candidate Catalog](docs/results.md)** — Proper-motion vectors, reduced proper motions ($H_J$), near-infrared colors, common-proper-motion *Gaia* DR4 host matches, and multi-epoch cutout triplets.
-* **[Process & Pipeline](docs/process.md)** — Roman `L4/*_cat.parquet` S3 ingestion, archival HST/VISTA/DECam cross-matching, shifted-epoch null controls, and `src/pm_ultracool/model_router.py` vetting.
+* **[Detailed Results & Candidate Catalog](docs/results.md)** — Proper-motion vectors, reduced proper motions ($H_J$), near-infrared colors, common-proper-motion *Gaia* DR4 host matches, and diagnostic RPM diagram.
+* **[Process & Pipeline](docs/process.md)** — Roman `L4/*_cat.parquet` S3 ingestion, local WCS registration, archival HST/VISTA/DECam cross-matching, shifted-epoch null controls, and `src/pm_ultracool/model_router.py` vetting.
 * **[The Science](docs/science.md)** — Methane/water near-infrared colors, reduced-proper-motion diagrams, halo vs. thin-disk kinematics, and wide-binary binding energies.
+* **[Validation Report](reports/benchmark_validation_report.md)** — Reproducible offline benchmark audit, astrometric error budget, and verification suite results.
 * **[Acronyms & Glossary](docs/acronyms.md)** — Alphabetical guide to every astronomy, survey, and software acronym used in this repository.
 * **Skydex Submissions** — *None yet* (author index: [`skydex.org/u/thedavidwilson`](https://skydex.org/u/thedavidwilson)).

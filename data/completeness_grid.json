@@ -1,0 +1,45 @@
+{
+  "dt_yr": 12.0,
+  "n_grid_cells": 36,
+  "n_trials_per_cell": 50,
+  "mean_completeness_core_regime": 0.9975,
+  "fiducial_volumes_per_deg2": [
+    {
+      "population": "T8_thin_disk",
+      "abs_mag_j": 16.5,
+      "v_tan_km_s": 35.0,
+      "d_max_pc_at_25mag": 501.2,
+      "mu_at_dmax_mas_yr": 14.7,
+      "volume_pc3_per_deg2": 12783.02
+    },
+    {
+      "population": "Y1_ultracold",
+      "abs_mag_j": 20.5,
+      "v_tan_km_s": 35.0,
+      "d_max_pc_at_25mag": 79.4,
+      "mu_at_dmax_mas_yr": 92.9,
+      "volume_pc3_per_deg2": 50.89
+    },
+    {
+      "population": "FFP_8Mjup",
+      "abs_mag_j": 19.5,
+      "v_tan_km_s": 25.0,
+      "d_max_pc_at_25mag": 125.9,
+      "mu_at_dmax_mas_yr": 41.9,
+      "volume_pc3_per_deg2": 202.6
+    },
+    {
+      "population": "Halo_T_subdwarf",
+      "abs_mag_j": 17.0,
+      "v_tan_km_s": 200.0,
+      "d_max_pc_at_25mag": 398.1,
+      "mu_at_dmax_mas_yr": 106.0,
+      "volume_pc3_per_deg2": 6406.69
+    }
+  ],
+  "artifacts": {
+    "grid_csv": "data\\completeness_grid.csv",
+    "grid_json": "data\\completeness_grid.json",
+    "heatmap_svg": "figures\\completeness_heatmap.svg"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "n_cutouts_rendered": 5,
+  "n_confirmed_dipoles": 5,
+  "items": [
+    {
+      "roman_id": "ROMAN_INJ_HALO_TSUBDWARF",
+      "candidate_class": "halo_subdwarf_candidate",
+      "svg_path": "figures\\cutouts\\blink_ROMAN_INJ_HALO_TSUBDWARF.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=220.7 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    },
+    {
+      "roman_id": "ROMAN_INJ_Y1_ULTRACOLD",
+      "candidate_class": "Y_dwarf_candidate",
+      "svg_path": "figures\\cutouts\\blink_ROMAN_INJ_Y1_ULTRACOLD.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=171.6 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    },
+    {
+      "roman_id": "ROMAN_INJ_T8_THINDISK",
+      "candidate_class": "T_dwarf_candidate",
+      "svg_path": "figures\\cutouts\\blink_ROMAN_INJ_T8_THINDISK.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=134.3 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    },
+    {
+      "roman_id": "ROMAN_INJ_CPM_COMPANION",
+      "candidate_class": "cpm_ultracool_companion",
+      "svg_path": "figures\\cutouts\\blink_ROMAN_INJ_CPM_COMPANION.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=81.6 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    },
+    {
+      "roman_id": "ROMAN_INJ_FFP_8MJUP",
+      "candidate_class": "ffp_candidate",
+      "svg_path": "figures\\cutouts\\blink_ROMAN_INJ_FFP_8MJUP.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=52.2 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    }
+  ]
+}

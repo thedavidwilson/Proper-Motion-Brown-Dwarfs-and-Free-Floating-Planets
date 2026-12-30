@@ -12,22 +12,30 @@ This page lists the astronomy, survey, instrumentation, and software acronyms us
 | **ASDF** | Advanced Scientific Data Format | Hierarchical metadata and array file format (`_wcs.asdf`, `_cal.asdf`) used by Roman Space Telescope data products. |
 | **AU** | Astronomical Unit | Mean Earth–Sun distance ($1.495978707 \times 10^8\text{ km}$), used for wide-companion projected physical separations. |
 | **AWS** | Amazon Web Services | Cloud platform hosting the public `s3://stpubdata` MAST archive bucket with sponsored Open Data egress. |
+| **CIA** | Collision-Induced Absorption | Broad near-infrared opacity from $\mathrm{H}_2\text{–}\mathrm{H}_2$ and $\mathrm{H}_2\text{–}\mathrm{He}$ collisions that suppresses $H$- and $K$-band flux in metal-poor halo subdwarfs. |
 | **CPM** | Common Proper Motion | Shared sky motion between a faint substellar candidate and a nearby *Gaia* host star indicating gravitational binding. |
 | **DECam** | Dark Energy Camera | 570-megapixel wide-field optical/far-red imager on the 4 m Blanco telescope at Cerro Tololo. |
 | **DELVE** | DECam Local Volume Exploration Survey | Wide-area NOIRLab DECam imaging survey providing multi-band optical/far-red archival baselines. |
 | **ESA** | European Space Agency | Intergovernmental space organization operating the Gaia mission. |
 | **ESO** | European Southern Observatory | Intergovernmental astronomy organization operating the VISTA survey telescope at Paranal. |
+| **FFP** | Free-Floating Planet | Isolated planetary-mass object ($M \lesssim 13\,M_{\mathrm{Jup}}$) not gravitationally bound to a host star. |
 | **GPT** | Generative Pre-trained Transformer | Large language model family optionally used as an independent cross-provider referee. |
+| **HLWAS** | High-Latitude Wide-Area Survey | Roman Space Telescope Core Community Survey imaging $\sim 2{,}000\text{ deg}^2$ in deep near-infrared bands. |
 | **HSCv3** | Hubble Source Catalog (Version 3) | Astrometrically calibrated MAST source catalog across archival Hubble Space Telescope exposures. |
 | **HST** | Hubble Space Telescope | 2.4 m space observatory providing 10–25 year archival optical and `WFC3-IR` baselines. |
 | **ICRS** | International Celestial Reference System | Standard quasi-inertial celestial coordinate system anchored by extragalactic radio/optical sources. |
 | **IR** | Infrared | Electromagnetic radiation longer than visible wavelengths where cool brown dwarfs and rogue planets emit most of their flux. |
+| **MAD** | Median Absolute Deviation | Robust scale estimator ($\sigma \approx 1.4826 \times \mathrm{MAD}$) used to measure residual astrometric scatter without outlier bias. |
 | **MAST** | Mikulski Archive for Space Telescopes | NASA archive operated by STScI hosting Roman, HST, JWST, and TESS public datasets. |
 | **NIR** | Near-Infrared | Wavelength regime (~0.8–2.5 µm) covered by Roman WFI, VISTA, UKIDSS, and HST WFC3-IR. |
 | **NOIRLab** | NSF NOIRLab | U.S. national center for ground-based optical-infrared astronomy operating the DECam Astro Data Archive. |
 | **NSC** | NOIRLab Source Catalog | All-sky astrometric and photometric catalog re-reduced from public DECam and Mosaic exposures. |
+| **PM** | Proper Motion | Apparent angular motion of a celestial object across the sky, typically expressed in milliarcseconds per year (`mas/yr`). |
+| **RPM** | Reduced Proper Motion | Kinematic absolute-magnitude proxy $H_m = m + 5\log_{10}(\mu_{\mathrm{arcsec/yr}}) + 5$ separating disk dwarfs, halo subdwarfs, and stationary galaxies. |
 | **S3** | Simple Storage Service | AWS object-storage protocol used for direct HTTPS/cloud access to Roman public products. |
 | **SIMBAD** | Set of Identifications, Measurements and Bibliography for Astronomical Data | CDS astronomical object database checked to clear known brown dwarfs and high-proper-motion stars. |
+| **SNR** | Signal-to-Noise Ratio | Ratio of measured signal (e.g., total proper motion $\mu$) to its propagated uncertainty ($\sigma_\mu$). |
+| **STScI** | Space Telescope Science Institute | Science operations center for HST, JWST, and the Nancy Grace Roman Space Telescope. |
 | **TAP** | Table Access Protocol | Virtual Observatory web protocol for executing remote ADQL queries against catalog servers. |
 | **UKIDSS** | UKIRT Infrared Deep Sky Survey | Deep Northern/equatorial near-infrared sky survey (`Y`, `J`, `H`, `K`) providing 15+ year first-epoch positions. |
 | **VHS** | VISTA Hemisphere Survey | Wide-area Southern near-infrared (`J`, `K_s`) ESO survey providing 2010–2020 archival baselines. |

@@ -1,0 +1,132 @@
+[
+  {
+    "roman_id": "ROMAN_INJ_HALO_TSUBDWARF",
+    "arch_id": "ARCH_INJ_HALO_TSUBDWARF",
+    "candidate_class": "halo_subdwarf_candidate",
+    "survey_epoch1": "VISTA-VHS",
+    "epoch1_coord": {
+      "ra_deg": 52.970494,
+      "dec_deg": -27.8850001,
+      "epoch_jyear": 2014.8
+    },
+    "epoch2_coord": {
+      "ra_deg": 52.97118,
+      "dec_deg": -27.8854167,
+      "epoch_jyear": 2026.8
+    },
+    "cutout_size_arcsec": 10.0,
+    "roman_bands": [
+      "F106",
+      "F129",
+      "F158"
+    ],
+    "pm_mas_yr": [
+      181.91,
+      -124.97
+    ]
+  },
+  {
+    "roman_id": "ROMAN_INJ_Y1_ULTRACOLD",
+    "arch_id": "ARCH_INJ_Y1_ULTRACOLD",
+    "candidate_class": "Y_dwarf_candidate",
+    "survey_epoch1": "HST-WFC3",
+    "epoch1_coord": {
+      "ra_deg": 53.2097896,
+      "dec_deg": -27.9250001,
+      "epoch_jyear": 2014.8
+    },
+    "epoch2_coord": {
+      "ra_deg": 53.2092434,
+      "dec_deg": -27.9246933,
+      "epoch_jyear": 2026.8
+    },
+    "cutout_size_arcsec": 10.0,
+    "roman_bands": [
+      "F106",
+      "F129",
+      "F158"
+    ],
+    "pm_mas_yr": [
+      -144.8,
+      92.03
+    ]
+  },
+  {
+    "roman_id": "ROMAN_INJ_T8_THINDISK",
+    "arch_id": "ARCH_INJ_T8_THINDISK",
+    "candidate_class": "T_dwarf_candidate",
+    "survey_epoch1": "VISTA-VIDEO",
+    "epoch1_coord": {
+      "ra_deg": 53.0119468,
+      "dec_deg": -27.7216668,
+      "epoch_jyear": 2014.8
+    },
+    "epoch2_coord": {
+      "ra_deg": 53.0123916,
+      "dec_deg": -27.72188,
+      "epoch_jyear": 2026.8
+    },
+    "cutout_size_arcsec": 10.0,
+    "roman_bands": [
+      "F106",
+      "F129",
+      "F158"
+    ],
+    "pm_mas_yr": [
+      118.13,
+      -63.97
+    ]
+  },
+  {
+    "roman_id": "ROMAN_INJ_CPM_COMPANION",
+    "arch_id": "ARCH_INJ_CPM_COMPANION",
+    "candidate_class": "cpm_ultracool_companion",
+    "survey_epoch1": "HST-WFC3",
+    "epoch1_coord": {
+      "ra_deg": 53.1476105,
+      "dec_deg": -27.7750001,
+      "epoch_jyear": 2014.8
+    },
+    "epoch2_coord": {
+      "ra_deg": 53.1478688,
+      "dec_deg": -27.7751473,
+      "epoch_jyear": 2026.8
+    },
+    "cutout_size_arcsec": 10.0,
+    "roman_bands": [
+      "F106",
+      "F129",
+      "F158"
+    ],
+    "pm_mas_yr": [
+      68.56,
+      -44.17
+    ]
+  },
+  {
+    "roman_id": "ROMAN_INJ_FFP_8MJUP",
+    "arch_id": "ARCH_INJ_FFP_8MJUP",
+    "candidate_class": "ffp_candidate",
+    "survey_epoch1": "HST-WFC3",
+    "epoch1_coord": {
+      "ra_deg": 53.264432,
+      "dec_deg": -27.7033334,
+      "epoch_jyear": 2014.8
+    },
+    "epoch2_coord": {
+      "ra_deg": 53.2645904,
+      "dec_deg": -27.7034367,
+      "epoch_jyear": 2026.8
+    },
+    "cutout_size_arcsec": 10.0,
+    "roman_bands": [
+      "F106",
+      "F129",
+      "F158"
+    ],
+    "pm_mas_yr": [
+      42.08,
+      -30.97
+    ]
+  }
+]

@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 import sys
 import urllib.parse
@@ -45,17 +44,14 @@ def default_http_get(url: str, timeout: float = 20.0) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
-def angular_sep_arcsec(ra1_deg: float, dec1_deg: float, ra2_deg: float, dec2_deg: float) -> float:
-    """Compute spherical angular separation in arcseconds via Vincenty formula."""
-    r1, d1 = math.radians(ra1_deg), math.radians(dec1_deg)
-    r2, d2 = math.radians(ra2_deg), math.radians(dec2_deg)
-    dra = r2 - r1
-    num = math.hypot(
-        math.cos(d2) * math.sin(dra),
-        math.cos(d1) * math.sin(d2) - math.sin(d1) * math.cos(d2) * math.cos(dra),
-    )
-    den = math.sin(d1) * math.sin(d2) + math.cos(d1) * math.cos(d2) * math.cos(dra)
-    return math.degrees(math.atan2(num, den)) * 3600.0
+def sky_separation_arcsec(ra1_deg: float, dec1_deg: float, ra2_deg: float, dec2_deg: float) -> float:
+    """Compute spherical angular separation in arcseconds via Astropy SkyCoord."""
+    import astropy.units as u
+    from astropy.coordinates import SkyCoord
+
+    c1 = SkyCoord(ra=ra1_deg * u.deg, dec=dec1_deg * u.deg, frame="icrs")
+    c2 = SkyCoord(ra=ra2_deg * u.deg, dec=dec2_deg * u.deg, frame="icrs")
+    return float(c1.separation(c2).to(u.arcsec).value)
 
 
 def build_query_terms(
