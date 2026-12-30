@@ -33,6 +33,7 @@ This page lists the astronomy, survey, instrumentation, and software acronyms us
 | **NSC** | NOIRLab Source Catalog | All-sky astrometric and photometric catalog re-reduced from public DECam and Mosaic exposures. |
 | **PM** | Proper Motion | Apparent angular motion of a celestial object across the sky, typically expressed in milliarcseconds per year (`mas/yr`). |
 | **PS1** | Panoramic Survey Telescope and Rapid Response System (Pan-STARRS1) | Wide-field optical/far-red (`g`, `r`, `i`, `z`, `y`) survey covering $\delta > -30^\circ$, providing 12–16 year first-epoch positions via MAST DR2. |
+| **RA** | Right Ascension | Celestial longitude coordinate measured eastward along the celestial equator in degrees or hours. |
 | **RPM** | Reduced Proper Motion | Kinematic absolute-magnitude proxy $H_m = m + 5\log_{10}(\mu_{\mathrm{arcsec/yr}}) + 5$ separating disk dwarfs, halo subdwarfs, and stationary galaxies. |
 | **S3** | Simple Storage Service | AWS object-storage protocol used for direct HTTPS/cloud access to Roman public products. |
 | **SIMBAD** | Set of Identifications, Measurements and Bibliography for Astronomical Data | CDS astronomical object database checked to clear known brown dwarfs and high-proper-motion stars. |

@@ -60,9 +60,28 @@ def test_local_wcs_registration_recovers_injected_offset() -> None:
         seed=42,
     )
     _, stats = register_local_wcs_frame(bundle.epoch1, bundle.epoch2)
+    assert stats.model == "affine_6param"
     assert stats.n_tie_sources >= 300
     assert abs(stats.delta_ra_cosdec_mas - 34.0) < 3.0
     assert abs(stats.delta_dec_mas - (-21.0)) < 3.0
+
+
+def test_affine_wcs_registration_removes_linear_scale_gradient() -> None:
+    bundle = generate_synthetic_overlap_field(wcs_offset_mas=(15.0, -10.0), seed=99)
+    # Inject a linear 8 mas/arcmin scale/rotation gradient into Epoch 1
+    ra0 = float(bundle.epoch1["ra_deg"].median())
+    dec0 = float(bundle.epoch1["dec_deg"].median())
+    cos0 = math.cos(math.radians(dec0))
+    x_arcmin = (bundle.epoch1["ra_deg"].to_numpy() - ra0) * cos0 * 60.0
+    y_arcmin = (bundle.epoch1["dec_deg"].to_numpy() - dec0) * 60.0
+    e1_warped = bundle.epoch1.with_columns(
+        pl.Series("ra_deg", bundle.epoch1["ra_deg"].to_numpy() + (8.0 * x_arcmin / 3_600_000.0) / cos0),
+        pl.Series("dec_deg", bundle.epoch1["dec_deg"].to_numpy() - (6.0 * y_arcmin / 3_600_000.0)),
+    )
+    _, stats_trans = register_local_wcs_frame(e1_warped, bundle.epoch2, affine=False)
+    _, stats_aff = register_local_wcs_frame(e1_warped, bundle.epoch2, affine=True)
+    assert stats_aff.sigma_sys_ra_mas < stats_trans.sigma_sys_ra_mas * 0.5
+    assert stats_aff.sigma_sys_dec_mas < stats_trans.sigma_sys_dec_mas * 0.5
 
 
 def test_crossmatch_null_control_and_cpm_classification() -> None:

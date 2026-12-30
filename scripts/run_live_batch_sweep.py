@@ -32,6 +32,7 @@ from pm_ultracool.crossmatch import (
 )
 from pm_ultracool.cutouts import generate_cutout_gallery
 from pm_ultracool.ingestion import (
+    list_roman_public_catalogs,
     load_roman_l4_catalog,
     merge_roman_bands,
     query_archival_cone,
@@ -62,6 +63,7 @@ def run_batch_sweep(
     figures_dir: Path,
     min_abs_b: float = 25.0,
     max_fields: int = 6,
+    max_detectors: int = 1,
     max_fp_frac: float = 0.15,
     check_novelty: bool = False,
 ) -> dict[str, Any]:
@@ -97,15 +99,25 @@ def run_batch_sweep(
     for prog in selected:
         pid = str(prog["program_id"])
         cats = prog["sample_catalogs_by_filter"]
-        # Prefer NIR bands in priority order
+        # Prefer NIR bands in priority order; optionally scale across multiple WFI detectors
         band_order = ["F129", "F158", "F106", "F213", "F184", "F087", "F062"]
-        uris = [cats[b] for b in band_order if b in cats][:3]
+        if max_detectors > 1:
+            l4_entries = list_roman_public_catalogs(
+                program_ids=[pid], max_per_program=max_detectors * 4, cache=cache
+            )
+            uris = [e["s3_uri"] for e in l4_entries[:max_detectors]]
+        else:
+            uris = [cats[b] for b in band_order if b in cats][:3]
         if not uris:
             continue
 
         try:
             band_dfs = [load_roman_l4_catalog(u, min_stellarity=0.80) for u in uris]
-            e2 = merge_roman_bands(band_dfs)
+            e2 = (
+                pl.concat(band_dfs, how="diagonal_relaxed")
+                if max_detectors > 1
+                else merge_roman_bands(band_dfs)
+            )
             if e2.is_empty():
                 continue
             ra_c = float(e2["ra_deg"].median())
@@ -231,6 +243,12 @@ def main() -> int:
     parser.add_argument("--figures-dir", type=Path, default=Path("figures"))
     parser.add_argument("--min-abs-b", type=float, default=25.0)
     parser.add_argument("--max-fields", type=int, default=5)
+    parser.add_argument(
+        "--max-detectors",
+        type=int,
+        default=1,
+        help="Number of WFI detector L4 catalogs to combine per program (up to 18).",
+    )
     parser.add_argument("--max-fp-frac", type=float, default=0.15)
     parser.add_argument("--check-novelty", action="store_true")
     args = parser.parse_args()
@@ -241,6 +259,7 @@ def main() -> int:
         figures_dir=args.figures_dir,
         min_abs_b=args.min_abs_b,
         max_fields=args.max_fields,
+        max_detectors=args.max_detectors,
         max_fp_frac=args.max_fp_frac,
         check_novelty=args.check_novelty,
     )

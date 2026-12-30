@@ -103,3 +103,12 @@ Executing `scripts/run_live_batch_sweep.py --max-fields 4 --min-abs-b 25` across
 | `1089` | `F158` | `-51.3` | `1,021` / `1,514` | `(-12.8, -33.0)` | `2` | `2.00` | `1.00` |
 | `1061` | `F213` | `-51.1` | `691` / `1,426` | `(-166.1, +56.7)` | `3` | `2.25` | `0.75` |
 | `1062` | `F106, F062` | `-48.4` | `772` / `1,121` | `(-113.2, -86.7)` | `13` | `4.00` | `0.31` |
+
+### Program `1062` Affine WCS Deep-Dive & Optical-Dropout Triage
+
+<!-- sync-assert: data/program_1062_summary.json:n_movers=12 -->
+<!-- sync-assert: data/program_1062_summary.json:n_gaia_matched_foreground=5 -->
+<!-- sync-assert: data/program_1062_summary.json:n_gaia_optical_dropouts=7 -->
+<!-- sync-assert: data/program_1062_summary.json:n_cutouts_rendered=6 -->
+
+Running `scripts/inspect_program_1062.py` with the two-pass 6-parameter affine WCS registration (`affine_6param`, `65` tie stars) reduced the RA astrometric residual MAD from `81.93 mas` to `76.51 mas` and separated the **12** surviving high-SNR movers ([`data/program_1062_movers.csv`](../data/program_1062_movers.csv)) into **5** direct *Gaia*-matched foreground stars and **7** *Gaia* optical-dropout movers, with **6** blink-triplet cutout SVGs rendered in `figures/program_1062/`.

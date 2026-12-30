@@ -1,0 +1,72 @@
+{
+  "n_cutouts_rendered": 6,
+  "n_confirmed_dipoles": 6,
+  "items": [
+    {
+      "roman_id": "4629",
+      "candidate_class": "REJECT",
+      "svg_path": "figures\\program_1062\\blink_4629.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=255.3 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    },
+    {
+      "roman_id": "4834",
+      "candidate_class": "REJECT",
+      "svg_path": "figures\\program_1062\\blink_4834.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=247.6 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    },
+    {
+      "roman_id": "1843",
+      "candidate_class": "REJECT",
+      "svg_path": "figures\\program_1062\\blink_1843.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=161.2 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    },
+    {
+      "roman_id": "2",
+      "candidate_class": "REJECT",
+      "svg_path": "figures\\program_1062\\blink_2.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=101.0 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    },
+    {
+      "roman_id": "14",
+      "candidate_class": "REJECT",
+      "svg_path": "figures\\program_1062\\blink_14.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=45.7 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    },
+    {
+      "roman_id": "108",
+      "candidate_class": "REJECT",
+      "svg_path": "figures\\program_1062\\blink_108.svg",
+      "vet": {
+        "blink_status": "CONFIRMED_DIPOLE",
+        "confidence": 0.94,
+        "notes": "Deterministic dipole geometry check (mu=32.7 mas/yr).",
+        "source": "deterministic_offline"
+      }
+    }
+  ]
+}

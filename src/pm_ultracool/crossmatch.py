@@ -31,6 +31,7 @@ class RegistrationStats:
     delta_dec_mas: float
     sigma_sys_ra_mas: float
     sigma_sys_dec_mas: float
+    model: str = "translation"
 
 
 @dataclass(frozen=True)
@@ -50,12 +51,15 @@ def register_local_wcs_frame(
     *,
     match_radius_arcsec: float = 0.35,
     sigma_clip: float = 3.0,
+    affine: bool = True,
 ) -> tuple[pl.DataFrame, RegistrationStats]:
     """Tie Epoch 1 coordinates locally onto the Epoch 2 (Gaia/ICRS) frame.
 
-    Matches stationary background sources within ``match_radius_arcsec``, computes
-    a sigma-clipped median tangent-plane shift, subtracts it from Epoch 1, and
-    returns the corrected Epoch 1 DataFrame alongside residual astrometric scatter.
+    Matches stationary background sources within ``match_radius_arcsec`` and
+    removes either a sigma-clipped 6-parameter tangent-plane affine model
+    (translation + rotation/scale/shear, when ``affine=True`` and at least 12
+    inlier tie sources exist) or a median translation, returning the corrected
+    Epoch 1 DataFrame and residual MAD astrometric scatter.
     """
     if epoch1_df.is_empty() or epoch2_df.is_empty():
         return epoch1_df, RegistrationStats(0, 0.0, 0.0, 0.0, 0.0)
@@ -88,31 +92,89 @@ def register_local_wcs_frame(
     keep = (np.abs(dra_mas - med_ra) <= max(sigma_clip * mad_ra, 15.0)) & (
         np.abs(ddec_mas - med_dec) <= max(sigma_clip * mad_dec, 15.0)
     )
-    if int(np.sum(keep)) >= 3:
-        med_ra = float(np.median(dra_mas[keep]))
-        med_dec = float(np.median(ddec_mas[keep]))
-        sig_sys_ra = float(1.4826 * np.median(np.abs(dra_mas[keep] - med_ra)))
-        sig_sys_dec = float(1.4826 * np.median(np.abs(ddec_mas[keep] - med_dec)))
-        n_tie = int(np.sum(keep))
-    else:
-        sig_sys_ra, sig_sys_dec = mad_ra, mad_dec
-        n_tie = int(np.sum(mask))
 
-    cos_dec = np.cos(np.radians(epoch1_df["dec_deg"].to_numpy()))
-    cos_dec = np.clip(cos_dec, 1e-6, 1.0)
-    ra_corr = epoch1_df["ra_deg"].to_numpy() - (med_ra / 3_600_000.0) / cos_dec
-    dec_corr = epoch1_df["dec_deg"].to_numpy() - (med_dec / 3_600_000.0)
+    ra1_all = epoch1_df["ra_deg"].to_numpy()
+    dec1_all = epoch1_df["dec_deg"].to_numpy()
+    cos_dec_all = np.clip(np.cos(np.radians(dec1_all)), 1e-6, 1.0)
+
+    n_inliers = int(np.sum(keep))
+    if affine and n_inliers >= 12:
+        ra_tie = ra1_all[mask][keep]
+        dec_tie = dec1_all[mask][keep]
+        ra0 = float(np.median(ra_tie))
+        dec0 = float(np.median(dec_tie))
+        cos0 = max(math.cos(math.radians(dec0)), 1e-6)
+
+        # Tangent-plane position (arcmin) relative to field center
+        x_tie = (ra_tie - ra0) * cos0 * 60.0
+        y_tie = (dec_tie - dec0) * 60.0
+        design_tie = np.column_stack([np.ones_like(x_tie), x_tie, y_tie])
+
+        coef_ra, _, _, _ = np.linalg.lstsq(design_tie, dra_mas[keep], rcond=None)
+        coef_dec, _, _, _ = np.linalg.lstsq(design_tie, ddec_mas[keep], rcond=None)
+
+        res_ra = dra_mas[keep] - design_tie @ coef_ra
+        res_dec = ddec_mas[keep] - design_tie @ coef_dec
+
+        # Second sigma-clipping pass on affine residuals
+        mad_r = float(1.4826 * np.median(np.abs(res_ra)))
+        mad_d = float(1.4826 * np.median(np.abs(res_dec)))
+        keep2 = (np.abs(res_ra) <= max(sigma_clip * mad_r, 12.0)) & (
+            np.abs(res_dec) <= max(sigma_clip * mad_d, 12.0)
+        )
+        if int(np.sum(keep2)) >= 10:
+            coef_ra, _, _, _ = np.linalg.lstsq(design_tie[keep2], dra_mas[keep][keep2], rcond=None)
+            coef_dec, _, _, _ = np.linalg.lstsq(design_tie[keep2], ddec_mas[keep][keep2], rcond=None)
+            res_ra = dra_mas[keep][keep2] - design_tie[keep2] @ coef_ra
+            res_dec = ddec_mas[keep][keep2] - design_tie[keep2] @ coef_dec
+            n_tie = int(np.sum(keep2))
+        else:
+            n_tie = n_inliers
+
+        sig_sys_ra = float(1.4826 * np.median(np.abs(res_ra)))
+        sig_sys_dec = float(1.4826 * np.median(np.abs(res_dec)))
+
+        x_all = (ra1_all - ra0) * cos0 * 60.0
+        y_all = (dec1_all - dec0) * 60.0
+        design_all = np.column_stack([np.ones_like(x_all), x_all, y_all])
+        shift_ra_mas = design_all @ coef_ra
+        shift_dec_mas = design_all @ coef_dec
+
+        ra_corr = ra1_all - (shift_ra_mas / 3_600_000.0) / cos_dec_all
+        dec_corr = dec1_all - (shift_dec_mas / 3_600_000.0)
+        stats = RegistrationStats(
+            n_tie_sources=n_tie,
+            delta_ra_cosdec_mas=float(coef_ra[0]),
+            delta_dec_mas=float(coef_dec[0]),
+            sigma_sys_ra_mas=sig_sys_ra,
+            sigma_sys_dec_mas=sig_sys_dec,
+            model="affine_6param",
+        )
+    else:
+        if n_inliers >= 3:
+            med_ra = float(np.median(dra_mas[keep]))
+            med_dec = float(np.median(ddec_mas[keep]))
+            sig_sys_ra = float(1.4826 * np.median(np.abs(dra_mas[keep] - med_ra)))
+            sig_sys_dec = float(1.4826 * np.median(np.abs(ddec_mas[keep] - med_dec)))
+            n_tie = n_inliers
+        else:
+            sig_sys_ra, sig_sys_dec = mad_ra, mad_dec
+            n_tie = int(np.sum(mask))
+
+        ra_corr = ra1_all - (med_ra / 3_600_000.0) / cos_dec_all
+        dec_corr = dec1_all - (med_dec / 3_600_000.0)
+        stats = RegistrationStats(
+            n_tie_sources=n_tie,
+            delta_ra_cosdec_mas=med_ra,
+            delta_dec_mas=med_dec,
+            sigma_sys_ra_mas=sig_sys_ra,
+            sigma_sys_dec_mas=sig_sys_dec,
+            model="translation",
+        )
 
     corrected = epoch1_df.with_columns(
         pl.Series("ra_deg", ra_corr),
         pl.Series("dec_deg", dec_corr),
-    )
-    stats = RegistrationStats(
-        n_tie_sources=n_tie,
-        delta_ra_cosdec_mas=med_ra,
-        delta_dec_mas=med_dec,
-        sigma_sys_ra_mas=sig_sys_ra,
-        sigma_sys_dec_mas=sig_sys_dec,
     )
     return corrected, stats
 
