@@ -40,8 +40,8 @@
       ],
       "flagged_phrases": [],
       "em_dashes": 4,
-      "sentence_count": 43,
-      "mean_sentence_words": 21.6,
+      "sentence_count": 47,
+      "mean_sentence_words": 22.0,
       "stdev_sentence_words": 5.0,
       "duplicate_sentences": [],
       "file_path": "docs\\acronyms.md"
@@ -64,10 +64,10 @@
     {
       "flagged_words": [],
       "flagged_phrases": [],
-      "em_dashes": 38,
-      "sentence_count": 22,
-      "mean_sentence_words": 57.0,
-      "stdev_sentence_words": 73.8,
+      "em_dashes": 41,
+      "sentence_count": 24,
+      "mean_sentence_words": 59.5,
+      "stdev_sentence_words": 71.5,
       "duplicate_sentences": [],
       "file_path": "docs\\results.md"
     },

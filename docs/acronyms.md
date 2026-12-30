@@ -16,6 +16,7 @@ This page lists the astronomy, survey, instrumentation, and software acronyms us
 | **CPM** | Common Proper Motion | Shared sky motion between a faint substellar candidate and a nearby *Gaia* host star indicating gravitational binding. |
 | **DECam** | Dark Energy Camera | 570-megapixel wide-field optical/far-red imager on the 4 m Blanco telescope at Cerro Tololo. |
 | **DELVE** | DECam Local Volume Exploration Survey | Wide-area NOIRLab DECam imaging survey providing multi-band optical/far-red archival baselines. |
+| **DSS2** | Digitized Sky Survey (Second Generation) | STScI digitized scans of POSS-II and UKST photographic sky-survey plates from the 1980s–1990s. |
 | **ESA** | European Space Agency | Intergovernmental space organization operating the Gaia mission. |
 | **ESO** | European Southern Observatory | Intergovernmental astronomy organization operating the VISTA survey telescope at Paranal. |
 | **FFP** | Free-Floating Planet | Isolated planetary-mass object ($M \lesssim 13\,M_{\mathrm{Jup}}$) not gravitationally bound to a host star. |
@@ -32,6 +33,7 @@ This page lists the astronomy, survey, instrumentation, and software acronyms us
 | **NOIRLab** | NSF NOIRLab | U.S. national center for ground-based optical-infrared astronomy operating the DECam Astro Data Archive. |
 | **NSC** | NOIRLab Source Catalog | All-sky astrometric and photometric catalog re-reduced from public DECam and Mosaic exposures. |
 | **PM** | Proper Motion | Apparent angular motion of a celestial object across the sky, typically expressed in milliarcseconds per year (`mas/yr`). |
+| **POSS** | Palomar Observatory Sky Survey | Northern photographic sky surveys (POSS-I and POSS-II) conducted with the 48-inch Oschin Schmidt telescope at Palomar. |
 | **PS1** | Panoramic Survey Telescope and Rapid Response System (Pan-STARRS1) | Wide-field optical/far-red (`g`, `r`, `i`, `z`, `y`) survey covering $\delta > -30^\circ$, providing 12–16 year first-epoch positions via MAST DR2. |
 | **RA** | Right Ascension | Celestial longitude coordinate measured eastward along the celestial equator in degrees or hours. |
 | **RPM** | Reduced Proper Motion | Kinematic absolute-magnitude proxy $H_m = m + 5\log_{10}(\mu_{\mathrm{arcsec/yr}}) + 5$ separating disk dwarfs, halo subdwarfs, and stationary galaxies. |
@@ -41,6 +43,8 @@ This page lists the astronomy, survey, instrumentation, and software acronyms us
 | **STScI** | Space Telescope Science Institute | Science operations center for HST, JWST, and the Nancy Grace Roman Space Telescope. |
 | **TAP** | Table Access Protocol | Virtual Observatory web protocol for executing remote ADQL queries against catalog servers. |
 | **UKIDSS** | UKIRT Infrared Deep Sky Survey | Deep Northern/equatorial near-infrared sky survey (`Y`, `J`, `H`, `K`) providing 15+ year first-epoch positions. |
+| **UKST** | United Kingdom Schmidt Telescope | 1.2 m wide-field survey telescope at Siding Spring Observatory that acquired Southern photographic plates (`B`, `R`, `I`) for DSS2 and SuperCOSMOS. |
+| **UT** | Universal Time | Civil/astronomical time standard referenced to the prime meridian; historical POSS headers are checked for $\pm 1\text{ day}$ UT-rollover errors. |
 | **VHS** | VISTA Hemisphere Survey | Wide-area Southern near-infrared (`J`, `K_s`) ESO survey providing 2010–2020 archival baselines. |
 | **VIDEO** | VISTA Deep Extragalactic Observations Survey | Deep multi-band ESO VISTA near-infrared survey overlapping high-latitude deep fields. |
 | **VISTA** | Visible and Infrared Survey Telescope for Astronomy | 4.1 m wide-field near-infrared survey telescope operated by ESO at Paranal Observatory. |

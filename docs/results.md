@@ -114,3 +114,14 @@ Executing `scripts/run_live_batch_sweep.py --max-fields 4 --min-abs-b 25` across
 Running `scripts/inspect_program_1062.py` with the two-pass 6-parameter affine WCS registration (`affine_6param`, `65` tie stars) reduced the RA astrometric residual MAD from `81.93 mas` to `76.51 mas` and separated the **12** surviving high-SNR movers ([`data/program_1062_movers.csv`](../data/program_1062_movers.csv)) into **5** direct *Gaia*-matched foreground stars (whose 15.05-year *Roman* × VHS proper motions reproduce *Gaia* to $\chi^2 = 0.23\text{–}6.14$) and **7** *Gaia* optical-dropout movers, with **6** blink-triplet cutout SVGs rendered in `figures/program_1062/`.
 
 Visual inspection of downloaded Legacy Survey DR10 RGB cutouts (`figures/program_1062/legacy_dr10/`, [`data/program_1062_dropout_vetting.json`](../data/program_1062_dropout_vetting.json)) confirmed that **4** of the 7 dropouts (`59`, `87`, `103`, `108`; `F106 = 20.2–21.1`, $\mu = 21\text{–}33\text{ mas yr}^{-1}$, $\Delta t = 15.05\text{ yr}$) are compact, isolated red point sources invisible to *Gaia*, while **3** fainter pairs (`4629`, `4834`, `1843`) were VHS fallback-epoch noise pairs (now filtered at ingestion via `JMJD IS NOT NULL`). Scaling to **18 WFI detectors** with per-detector affine registration (`data/program_1062_18det/live_batch_sweep_summary.json`) registered `878` tie stars across `12` detectors and reduced median residuals from `(80.1, 122.4) mas` to `(71.6, 100.1) mas`.
+
+## 8. Optional Historical Plate Vetting (POSS-II / UKST)
+
+For brighter nearby late-M/L dwarfs and cool white dwarfs ($I \le 19.5$ or $R \le 20.5$), [`src/pm_bd_ffp/plate_pm_check.py`](../src/pm_bd_ffp/plate_pm_check.py) adds a 30–40 year historical baseline check against POSS-II and UKST $I$/$R$-band plates (cached via `ArchiveQueryCache` for `astroquery.skyview` and SuperCOSMOS VizieR queries) while explicitly skipping ultra-faint Y-dwarf and FFP candidates below photographic plate limits.
+
+| Integrity / Vetting Check | Mechanism | Offline Test Outcome |
+| :--- | :--- | :--- |
+| Sensitivity Gate | Skips `Y_dwarf_candidate`, `ffp_candidate`, and $I > 19.5, R > 20.5$ | Verified (`SKIPPED_BELOW_PLATE_LIMIT`) |
+| Timestamp & Observability Gate | Applies STScI DSS2 UKST `-3.93 min` offset, POSS `±1 day` UT-rollover / `±0.01 hr` truncation checks, and Astropy `AltAz` nighttime/horizon verification | Valid Palomar/UKST nights pass; daytime corrupt headers fail (`FAILED_PLATE_INTEGRITY`) |
+| Empirical Passband Gate | Fits $\mathrm{d}(m_{\mathrm{plate}} - G) / \mathrm{d}(BP - RP)$ on *Gaia* field stars (`I`, `R`, `B`) | Confirms true `I`/`R` plates; rejects mislabelled blue plates claiming `I`-band |
+| Two-Position Motion Verdict | Back-propagates modern coordinates to exact 1980s–1990s plate epoch | Separates `CONFIRMED_HIGH_PM` from `REJECT_STATIONARY_BLEND` |
