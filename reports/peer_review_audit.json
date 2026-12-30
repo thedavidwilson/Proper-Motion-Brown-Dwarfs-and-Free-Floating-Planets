@@ -80,6 +80,16 @@
       "stdev_sentence_words": 34.0,
       "duplicate_sentences": [],
       "file_path": "docs\\science.md"
+    },
+    {
+      "flagged_words": [],
+      "flagged_phrases": [],
+      "em_dashes": 9,
+      "sentence_count": 28,
+      "mean_sentence_words": 34.1,
+      "stdev_sentence_words": 18.6,
+      "duplicate_sentences": [],
+      "file_path": "paper\\roman_proper_motion_methods.md"
     }
   ]
 }

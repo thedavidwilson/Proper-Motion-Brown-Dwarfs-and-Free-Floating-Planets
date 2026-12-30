@@ -1,0 +1,22 @@
+{
+  "title": "Proper-Motion Brown Dwarfs & Free-Floating Planets in Roman WFI x Archival Surveys (v0.2.0)",
+  "upload_type": "software",
+  "version": "0.2.0",
+  "description": "Verified two-epoch proper-motion pipeline (pm_ultracool), 6-parameter affine WCS registration, shifted-epoch null controls, 36-cell completeness grid, and early Roman WFI x ESO VISTA commissioning validation.",
+  "creators": [
+    {
+      "name": "Wilson, David"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "astronomy",
+    "astrophysics",
+    "brown dwarfs",
+    "free-floating planets",
+    "proper motion",
+    "Nancy Grace Roman Space Telescope",
+    "astrometry"
+  ]
+}

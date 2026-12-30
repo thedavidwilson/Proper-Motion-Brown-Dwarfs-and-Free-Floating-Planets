@@ -64,6 +64,7 @@ def run_batch_sweep(
     min_abs_b: float = 25.0,
     max_fields: int = 6,
     max_detectors: int = 1,
+    program_id: str | None = None,
     max_fp_frac: float = 0.15,
     check_novelty: bool = False,
 ) -> dict[str, Any]:
@@ -72,16 +73,18 @@ def run_batch_sweep(
 
     eligible: list[dict[str, Any]] = []
     for prog in index.get("programs", []):
+        if program_id is not None and str(prog.get("program_id")) != str(program_id):
+            continue
         ra = prog.get("ra_deg")
         dec = prog.get("dec_deg")
         gal_b = prog.get("gal_b_deg")
         cats = prog.get("sample_catalogs_by_filter") or {}
         if ra is None or dec is None or gal_b is None or not cats:
             continue
-        if abs(float(gal_b)) < min_abs_b:
+        if program_id is None and abs(float(gal_b)) < min_abs_b:
             continue
         # Skip ultra-crowded LMC/SMC bar for uncrowded high-latitude sweep
-        if 65.0 <= float(ra) <= 95.0 and -75.0 <= float(dec) <= -64.0:
+        if program_id is None and 65.0 <= float(ra) <= 95.0 and -75.0 <= float(dec) <= -64.0:
             continue
         eligible.append(prog)
 
@@ -249,6 +252,7 @@ def main() -> int:
         default=1,
         help="Number of WFI detector L4 catalogs to combine per program (up to 18).",
     )
+    parser.add_argument("--program-id", type=str, default=None, help="Optional single Roman program ID to target.")
     parser.add_argument("--max-fp-frac", type=float, default=0.15)
     parser.add_argument("--check-novelty", action="store_true")
     args = parser.parse_args()
@@ -260,6 +264,7 @@ def main() -> int:
         min_abs_b=args.min_abs_b,
         max_fields=args.max_fields,
         max_detectors=args.max_detectors,
+        program_id=args.program_id,
         max_fp_frac=args.max_fp_frac,
         check_novelty=args.check_novelty,
     )
