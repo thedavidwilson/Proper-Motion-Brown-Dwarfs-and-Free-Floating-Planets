@@ -89,3 +89,17 @@ Our first live two-epoch pipeline run (`--mode live`) cross-matched *Roman* prog
 | Residual astrometric MAD floor | `(74.38, 44.39) mas` | Elevated by dense LMC bar crowding |
 | Raw `3.5''` pairs vs. $\pm 30''$ null control | `473` vs. `545.25` mean null (`f_FP = 1.15`) | Empirically flags crowding confusion; prevents false claims |
 | Passing substellar candidates | `0` | Zero false discoveries; motivates high-latitude (`|b| > 30°`) multi-band fields |
+
+### High-Latitude Southern Batch Sweep (*Roman* WFI × ESO VISTA VHS DR5)
+
+<!-- sync-assert: data/live_batch_sweep_summary.json:n_fields_attempted=4 -->
+<!-- sync-assert: data/live_batch_sweep_summary.json:n_pass_candidates_total=0 -->
+
+Executing `scripts/run_live_batch_sweep.py --max-fields 4 --min-abs-b 25` across four uncrowded Southern commissioning fields (`|b| = 48°–57°`, [`data/live_batch_sweep_summary.json`](../data/live_batch_sweep_summary.json)) with matched-band photometric consistency (`|K_s - F213|`, `|H - F158|`, `|J - F106| <= 1.5 mag`) reduced null background pairs by `>20×` and isolated a `3.25×` moving-source excess in program `1062`:
+
+| Program | Filters | $b$ (`deg`) | *Roman* / VHS Sources | WCS Offset (`mas`) | Observed Movers | Mean $\pm 30''$ Null | $f_{\mathrm{FP}}$ |
+| :--- | :--- | ---: | :---: | :---: | ---: | ---: | ---: |
+| `1060` | `F213` | `-56.6` | `1,125` / `1,626` | `(-193.7, +117.6)` | `3` | `1.75` | `0.58` |
+| `1089` | `F158` | `-51.3` | `1,021` / `1,514` | `(-12.8, -33.0)` | `2` | `2.00` | `1.00` |
+| `1061` | `F213` | `-51.1` | `691` / `1,426` | `(-166.1, +56.7)` | `3` | `2.25` | `0.75` |
+| `1062` | `F106, F062` | `-48.4` | `772` / `1,121` | `(-113.2, -86.7)` | `13` | `4.00` | `0.31` |

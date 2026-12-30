@@ -160,7 +160,26 @@ def crossmatch_two_epoch(
         return pl.DataFrame()
 
     e1_j = epoch1_df["mag_j"].to_numpy()
+    e1_h = epoch1_df["mag_h"].to_numpy()
+    e1_k = epoch1_df["mag_k"].to_numpy()
+    e2_f106 = epoch2_df["mag_f106"].to_numpy()
     e2_f129 = epoch2_df["mag_f129"].to_numpy()
+    e2_f158 = epoch2_df["mag_f158"].to_numpy()
+    e2_f213 = epoch2_df["mag_f213"].to_numpy()
+
+    def _phot_consistent(i1: int, i2: int) -> bool:
+        pairs = (
+            (float(e1_j[i1]), float(e2_f129[i2])),
+            (float(e1_h[i1]), float(e2_f158[i2])),
+            (float(e1_k[i1]), float(e2_f213[i2])),
+            (float(e1_j[i1]), float(e2_f106[i2])),
+            (float(e1_j[i1]), float(e2_f158[i2])),
+            (float(e1_j[i1]), float(e2_f213[i2])),
+        )
+        for m1, m2 in pairs:
+            if math.isfinite(m1) and math.isfinite(m2):
+                return abs(m1 - m2) <= max_mag_diff
+        return True
 
     # Keep the closest photometrically consistent Epoch-1 match per orphan Epoch-2 source
     best_by_e2: dict[int, tuple[int, float]] = {}
@@ -169,11 +188,7 @@ def crossmatch_two_epoch(
     ):
         if has_stationary_e2[i2] or has_stationary_e1[i1]:
             continue
-        if (
-            math.isfinite(float(e1_j[i1]))
-            and math.isfinite(float(e2_f129[i2]))
-            and abs(float(e1_j[i1]) - float(e2_f129[i2])) > max_mag_diff
-        ):
+        if not _phot_consistent(i1, i2):
             continue
         prev = best_by_e2.get(i2)
         if prev is None or sep_arcsec < prev[1]:

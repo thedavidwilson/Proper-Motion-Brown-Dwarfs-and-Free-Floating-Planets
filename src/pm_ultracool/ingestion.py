@@ -497,15 +497,24 @@ def query_archival_cone(
                 )
             return rows
 
-        if survey_key == "VMC":
+        if survey_key in ("VMC", "VHS"):
             radius_deg = radius_arcmin / 60.0
-            adql = (
-                f"SELECT TOP {row_limit} SOURCEID, RA2000, DEC2000, KSMJD, "
-                "JAPERMAG3, KSAPERMAG3, YAPERMAG3 "
-                "FROM safcat.vmc_dr7_ksjy_V6 "
-                f"WHERE 1=CONTAINS(POINT('ICRS', RA2000, DEC2000), "
-                f"CIRCLE('ICRS', {ra_deg:.6f}, {dec_deg:.6f}, {radius_deg:.6f}))"
-            )
+            if survey_key == "VMC":
+                adql = (
+                    f"SELECT TOP {row_limit} SOURCEID, RA2000, DEC2000, KSMJD, "
+                    "JAPERMAG3, KSAPERMAG3, YAPERMAG3 "
+                    "FROM safcat.vmc_dr7_ksjy_V6 "
+                    f"WHERE 1=CONTAINS(POINT('ICRS', RA2000, DEC2000), "
+                    f"CIRCLE('ICRS', {ra_deg:.6f}, {dec_deg:.6f}, {radius_deg:.6f}))"
+                )
+            else:
+                adql = (
+                    f"SELECT TOP {row_limit} SOURCEID, RA2000, DEC2000, JMJD, "
+                    "JAPERMAG3, HAPERMAG3, KSAPERMAG3, YAPERMAG3 "
+                    "FROM safcat.VHS_CAT_V3 "
+                    f"WHERE 1=CONTAINS(POINT('ICRS', RA2000, DEC2000), "
+                    f"CIRCLE('ICRS', {ra_deg:.6f}, {dec_deg:.6f}, {radius_deg:.6f}))"
+                )
             with httpx.Client(timeout=30.0, follow_redirects=True) as client:
                 resp = client.get(
                     "https://archive.eso.org/tap_cat/sync",
@@ -520,20 +529,73 @@ def query_archival_cone(
             payload = resp.json()
             for r in payload.get("data", []):
                 mjd = _safe_float(r[3])
-                epoch_jy = 2000.0 + (mjd - 51544.5) / 365.25 if math.isfinite(mjd) else 2014.0
+                default_ep = 2014.0 if survey_key == "VMC" else 2014.5
+                epoch_jy = 2000.0 + (mjd - 51544.5) / 365.25 if math.isfinite(mjd) else default_ep
+                if survey_key == "VMC":
+                    mag_j, mag_h, mag_k, mag_z = _safe_float(r[4]), math.nan, _safe_float(r[5]), _safe_float(r[6])
+                    label = "VISTA-VMC-DR7"
+                else:
+                    mag_j, mag_h, mag_k, mag_z = (
+                        _safe_float(r[4]),
+                        _safe_float(r[5]),
+                        _safe_float(r[6]),
+                        _safe_float(r[7]),
+                    )
+                    label = "VISTA-VHS-DR5"
                 rows.append(
                     {
-                        "arch_id": f"VMC_{r[0]}",
-                        "survey": "VISTA-VMC-DR7",
+                        "arch_id": f"{survey_key}_{r[0]}",
+                        "survey": label,
                         "ra_deg": _safe_float(r[1]),
                         "dec_deg": _safe_float(r[2]),
                         "epoch_jyear": epoch_jy,
                         "sigma_ra_mas": 12.0,
                         "sigma_dec_mas": 12.0,
-                        "mag_j": _safe_float(r[4]),
+                        "mag_j": mag_j,
+                        "mag_h": mag_h,
+                        "mag_k": mag_k,
+                        "mag_z": mag_z,
+                    }
+                )
+            return rows
+
+        if survey_key == "PS1":
+            radius_deg = radius_arcmin / 60.0
+            with httpx.Client(timeout=30.0, follow_redirects=True) as client:
+                resp = client.get(
+                    "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.json",
+                    params={
+                        "ra": f"{ra_deg:.6f}",
+                        "dec": f"{dec_deg:.6f}",
+                        "radius": f"{radius_deg:.6f}",
+                        "pagesize": str(min(row_limit, 5000)),
+                    },
+                )
+                resp.raise_for_status()
+            payload = resp.json()
+            for r in payload.get("data", []):
+                mjd = _safe_float(r.get("epochMean"))
+                epoch_jy = 2000.0 + (mjd - 51544.5) / 365.25 if math.isfinite(mjd) else 2012.5
+                y_mag = _safe_float(r.get("yMeanPSFMag"))
+                z_mag = _safe_float(r.get("zMeanPSFMag"))
+                # Filter out PS1 sentinel -999 values
+                if y_mag < 0:
+                    y_mag = math.nan
+                if z_mag < 0:
+                    z_mag = math.nan
+                rows.append(
+                    {
+                        "arch_id": f"PS1_{r.get('objID')}",
+                        "survey": "PS1-DR2",
+                        "ra_deg": _safe_float(r.get("raMean")),
+                        "dec_deg": _safe_float(r.get("decMean")),
+                        "epoch_jyear": epoch_jy,
+                        "sigma_ra_mas": 15.0,
+                        "sigma_dec_mas": 15.0,
+                        "mag_j": y_mag,
                         "mag_h": math.nan,
-                        "mag_k": _safe_float(r[5]),
-                        "mag_z": _safe_float(r[6]),
+                        "mag_k": math.nan,
+                        "mag_z": z_mag,
                     }
                 )
             return rows
