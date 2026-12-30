@@ -222,3 +222,98 @@ def vet_candidates_with_router(
             }
         )
     return decisions
+
+
+def check_candidate_novelty(
+    candidates_df: pl.DataFrame,
+    *,
+    search_radius_arcsec: float = 5.0,
+    simbad_fetcher: Any | None = None,
+    literature_fetcher: Any | None = None,
+) -> list[dict[str, Any]]:
+    """Run Stage-4 SIMBAD and arXiv/Zenodo/Skydex prior-discovery clearance on passing candidates.
+
+    Supports injectable ``simbad_fetcher(ra_deg, dec_deg, radius_arcsec)`` and
+    ``literature_fetcher(ra_deg, dec_deg)`` callbacks for deterministic offline testing.
+    """
+    passing = (
+        candidates_df.filter(pl.col("vet_status") == "PASS_CANDIDATE")
+        if not candidates_df.is_empty()
+        else pl.DataFrame()
+    )
+    if passing.is_empty():
+        return []
+
+    def _default_simbad(ra_deg: float, dec_deg: float, radius_arcsec: float) -> list[dict[str, str]]:
+        import astropy.units as u
+        from astropy.coordinates import SkyCoord
+        from astroquery.simbad import Simbad
+
+        coord = SkyCoord(ra=ra_deg * u.deg, dec=dec_deg * u.deg, frame="icrs")
+        simbad = Simbad()
+        simbad.add_votable_fields("otype")
+        tbl = simbad.query_region(coord, radius=radius_arcsec * u.arcsec)
+        if tbl is None or len(tbl) == 0:
+            return []
+        id_col = "main_id" if "main_id" in tbl.colnames else tbl.colnames[0]
+        otype_col = "otype" if "otype" in tbl.colnames else None
+        return [
+            {
+                "main_id": str(r[id_col]),
+                "otype": str(r[otype_col]) if otype_col else "",
+            }
+            for r in tbl
+        ]
+
+    def _default_literature(ra_deg: float, dec_deg: float) -> list[dict[str, Any]]:
+        import importlib.util
+        from pathlib import Path
+
+        script_path = Path(__file__).resolve().parents[2] / "scripts" / "check_prior_discovery.py"
+        if not script_path.exists():
+            return []
+        spec = importlib.util.spec_from_file_location("check_prior_discovery", script_path)
+        if spec is None or spec.loader is None:
+            return []
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        query = f"{ra_deg:.3f} {dec_deg:+.3f}"
+        hits: list[dict[str, Any]] = []
+        for fn_name in ("search_arxiv", "search_zenodo"):
+            fn = getattr(mod, fn_name, None)
+            if fn is not None:
+                try:
+                    hits.extend(fn(query, max_results=3))
+                except Exception:
+                    pass
+        return hits
+
+    simbad_fn = simbad_fetcher or _default_simbad
+    lit_fn = literature_fetcher or _default_literature
+
+    reports: list[dict[str, Any]] = []
+    for row in passing.to_dicts():
+        ra_deg = float(row["ra2_deg"])
+        dec_deg = float(row["dec2_deg"])
+        simbad_hits = simbad_fn(ra_deg, dec_deg, search_radius_arcsec)
+        lit_hits = lit_fn(ra_deg, dec_deg)
+
+        if simbad_hits:
+            status = "KNOWN_SIMBAD"
+        elif lit_hits:
+            status = "PRIOR_LITERATURE"
+        else:
+            status = "CLEAR"
+
+        reports.append(
+            {
+                "roman_id": row["roman_id"],
+                "candidate_class": row.get("candidate_class"),
+                "ra2_deg": round(ra_deg, 6),
+                "dec2_deg": round(dec_deg, 6),
+                "novelty_status": status,
+                "simbad_matches": simbad_hits,
+                "literature_hits": lit_hits,
+            }
+        )
+    return reports

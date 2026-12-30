@@ -1,0 +1,1069 @@
+{
+  "generated_at_utc": "2026-12-30T02:33:20.547613+00:00",
+  "s3_prefix": "s3://stpubdata/roman/public/",
+  "n_programs_indexed": 53,
+  "n_programs_with_l4": 44,
+  "n_multiband_nir_programs": 5,
+  "programs": [
+    {
+      "program_id": "1047",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F062",
+        "F106",
+        "F129",
+        "F213"
+      ],
+      "nir_filters": [
+        "F106",
+        "F129",
+        "F213"
+      ],
+      "n_nir_filters": 3,
+      "ra_deg": 81.14654,
+      "dec_deg": -69.74341,
+      "gal_b_deg": -32.8,
+      "sample_n_sources": 19888,
+      "likely_archival_surveys": [
+        "VMC",
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F062": "s3://stpubdata/roman/public/1047/L4/r0104701001001003001_0001_wfi18_f062_cat.parquet",
+        "F106": "s3://stpubdata/roman/public/1047/L4/r0104701001001004001_0001_wfi18_f106_cat.parquet",
+        "F129": "s3://stpubdata/roman/public/1047/L4/r0104701001001005001_0001_wfi17_f129_cat.parquet",
+        "F213": "s3://stpubdata/roman/public/1047/L4/r0104701001001002001_0001_wfi18_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1015",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F087",
+        "F158"
+      ],
+      "nir_filters": [
+        "F087",
+        "F158"
+      ],
+      "n_nir_filters": 2,
+      "ra_deg": 268.75069,
+      "dec_deg": 65.61085,
+      "gal_b_deg": 30.32,
+      "sample_n_sources": 3236,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F087": "s3://stpubdata/roman/public/1015/L4/r0101501001001002001_0001_wfi09_f087_cat.parquet",
+        "F158": "s3://stpubdata/roman/public/1015/L4/r0101501001001001003_0001_wfi15_f158_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1012",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F106",
+        "F158"
+      ],
+      "nir_filters": [
+        "F106",
+        "F158"
+      ],
+      "n_nir_filters": 2,
+      "ra_deg": 269.04347,
+      "dec_deg": 65.69219,
+      "gal_b_deg": 30.2,
+      "sample_n_sources": 3599,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F106": "s3://stpubdata/roman/public/1012/L4/r0101201001001001001_0001_wfi15_f106_cat.parquet",
+        "F158": "s3://stpubdata/roman/public/1012/L4/r0101201001001002003_0001_wfi15_f158_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1053",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F062",
+        "F129",
+        "F184"
+      ],
+      "nir_filters": [
+        "F129",
+        "F184"
+      ],
+      "n_nir_filters": 2,
+      "ra_deg": 280.82669,
+      "dec_deg": -3.48327,
+      "gal_b_deg": 0.22,
+      "sample_n_sources": 10946,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F062": "s3://stpubdata/roman/public/1053/L4/r0105301001001004001_0001_wfi06_f062_cat.parquet",
+        "F129": "s3://stpubdata/roman/public/1053/L4/r0105301001001005001_0001_wfi16_f129_cat.parquet",
+        "F184": "s3://stpubdata/roman/public/1053/L4/r0105301001001006001_0001_wfi16_f184_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1019",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F158",
+        "F184"
+      ],
+      "nir_filters": [
+        "F158",
+        "F184"
+      ],
+      "n_nir_filters": 2,
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "sample_n_sources": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {
+        "F158": "s3://stpubdata/roman/public/1019/L4/r0101902009001003001_0001_wfi06_f158_cat.parquet",
+        "F184": "s3://stpubdata/roman/public/1019/L4/r0101902009001002001_0003_wfi18_f184_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1023",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F158"
+      ],
+      "nir_filters": [
+        "F158"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 206.23042,
+      "dec_deg": 48.92399,
+      "gal_b_deg": 65.88,
+      "sample_n_sources": 4278,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F158": "s3://stpubdata/roman/public/1023/L4/r0102301001001001001_0001_wfi15_f158_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1060",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F213"
+      ],
+      "nir_filters": [
+        "F213"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 50.79456,
+      "dec_deg": -36.83411,
+      "gal_b_deg": -56.63,
+      "sample_n_sources": 3423,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F213": "s3://stpubdata/roman/public/1060/L4/r0106001001001001001_0001_wfi09_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1089",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F158"
+      ],
+      "nir_filters": [
+        "F158"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 55.29397,
+      "dec_deg": -47.49115,
+      "gal_b_deg": -51.26,
+      "sample_n_sources": 3202,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F158": "s3://stpubdata/roman/public/1089/L4/r0108903032001001001_0001_wfi15_f158_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1061",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F213"
+      ],
+      "nir_filters": [
+        "F213"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 52.4566,
+      "dec_deg": -52.7065,
+      "gal_b_deg": -51.1,
+      "sample_n_sources": 2561,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F213": "s3://stpubdata/roman/public/1061/L4/r0106101001001003001_0002_wfi14_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1062",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F062",
+        "F106"
+      ],
+      "nir_filters": [
+        "F106"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 58.91875,
+      "dec_deg": -49.39108,
+      "gal_b_deg": -48.43,
+      "sample_n_sources": 4672,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F062": "s3://stpubdata/roman/public/1062/L4/r0106201001001001002_0001_wfi12_f062_cat.parquet",
+        "F106": "s3://stpubdata/roman/public/1062/L4/r0106201001001002001_0001_wfi12_f106_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1017",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F158"
+      ],
+      "nir_filters": [
+        "F158"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 13.38219,
+      "dec_deg": -70.06567,
+      "gal_b_deg": -47.06,
+      "sample_n_sources": 19,
+      "likely_archival_surveys": [
+        "VMC",
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F158": "s3://stpubdata/roman/public/1017/L4/r01017_p_v01001001001001_015m68x26y42_f158_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1013",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F158"
+      ],
+      "nir_filters": [
+        "F158"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 205.59442,
+      "dec_deg": 69.8243,
+      "gal_b_deg": 46.67,
+      "sample_n_sources": 28,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F158": "s3://stpubdata/roman/public/1013/L4/r01013_p_v01001001001001_202p68x71y65_f158_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1020",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F062",
+        "F087"
+      ],
+      "nir_filters": [
+        "F087"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 229.16516,
+      "dec_deg": -3.4013,
+      "gal_b_deg": 43.54,
+      "sample_n_sources": 2234,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F062": "s3://stpubdata/roman/public/1020/L4/r0102001002001001001_0003_wfi18_f062_cat.parquet",
+        "F087": "s3://stpubdata/roman/public/1020/L4/r0102001002001002001_0003_wfi14_f087_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1040",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F129"
+      ],
+      "nir_filters": [
+        "F129"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 225.90915,
+      "dec_deg": 72.01363,
+      "gal_b_deg": 41.61,
+      "sample_n_sources": 4295,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F129": "s3://stpubdata/roman/public/1040/L4/r0104001001001001001_0005_wfi15_f129_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1055",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F213"
+      ],
+      "nir_filters": [
+        "F213"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 250.01327,
+      "dec_deg": 36.55785,
+      "gal_b_deg": 41.25,
+      "sample_n_sources": 2683,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F213": "s3://stpubdata/roman/public/1055/L4/r0105501001001001001_0005_wfi15_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1024",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F106"
+      ],
+      "nir_filters": [
+        "F106"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 67.87439,
+      "dec_deg": -61.17474,
+      "gal_b_deg": -40.2,
+      "sample_n_sources": 1162,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F106": "s3://stpubdata/roman/public/1024/L4/r0102406034001003001_0001_wfi09_f106_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1086",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F106"
+      ],
+      "nir_filters": [
+        "F106"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 313.36086,
+      "dec_deg": -19.21487,
+      "gal_b_deg": -35.21,
+      "sample_n_sources": 3646,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F106": "s3://stpubdata/roman/public/1086/L4/r0108601001001001002_0003_wfi15_f106_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1008",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F213"
+      ],
+      "nir_filters": [
+        "F213"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 80.79401,
+      "dec_deg": -68.75188,
+      "gal_b_deg": -33.1,
+      "sample_n_sources": 7160,
+      "likely_archival_surveys": [
+        "VMC",
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F213": "s3://stpubdata/roman/public/1008/L4/r0100801001001001002_0003_wfi08_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1042",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F146",
+        "F184"
+      ],
+      "nir_filters": [
+        "F184"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 266.42548,
+      "dec_deg": 64.86799,
+      "gal_b_deg": 31.32,
+      "sample_n_sources": 3287,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F146": "s3://stpubdata/roman/public/1042/L4/r0104201001001021002_0001_wfi11_f146_cat.parquet",
+        "F184": "s3://stpubdata/roman/public/1042/L4/r0104201001001020001_0001_wfi15_f184_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1084",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F184"
+      ],
+      "nir_filters": [
+        "F184"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 263.92509,
+      "dec_deg": 73.40388,
+      "gal_b_deg": 31.3,
+      "sample_n_sources": 4790,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F184": "s3://stpubdata/roman/public/1084/L4/r0108402001001001001_0003_wfi15_f184_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1088",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F106"
+      ],
+      "nir_filters": [
+        "F106"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 263.96493,
+      "dec_deg": 73.35916,
+      "gal_b_deg": 31.29,
+      "sample_n_sources": 1470,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F106": "s3://stpubdata/roman/public/1088/L4/r0108801001001003001_0001_wfi12_f106_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1096",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F184"
+      ],
+      "nir_filters": [
+        "F184"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 267.95759,
+      "dec_deg": 65.02755,
+      "gal_b_deg": 30.66,
+      "sample_n_sources": 5125,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F184": "s3://stpubdata/roman/public/1096/L4/r0109602005001005001_0001_wfi03_f184_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1092",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F184"
+      ],
+      "nir_filters": [
+        "F184"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 138.09279,
+      "dec_deg": -70.77521,
+      "gal_b_deg": -15.16,
+      "sample_n_sources": 7211,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F184": "s3://stpubdata/roman/public/1092/L4/r0109202001001001001_0001_wfi15_f184_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1007",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F213"
+      ],
+      "nir_filters": [
+        "F213"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 293.66671,
+      "dec_deg": 46.66364,
+      "gal_b_deg": 12.54,
+      "sample_n_sources": 4793,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F213": "s3://stpubdata/roman/public/1007/L4/r0100701001001001001_0002_wfi15_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1043",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F062",
+        "F106"
+      ],
+      "nir_filters": [
+        "F106"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 294.15423,
+      "dec_deg": 46.57265,
+      "gal_b_deg": 12.2,
+      "sample_n_sources": 4365,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F062": "s3://stpubdata/roman/public/1043/L4/r0104301001001001001_0003_wfi14_f062_cat.parquet",
+        "F106": "s3://stpubdata/roman/public/1043/L4/r0104301001001002001_0001_wfi15_f106_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1009",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F213"
+      ],
+      "nir_filters": [
+        "F213"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 120.09157,
+      "dec_deg": -11.15821,
+      "gal_b_deg": 9.81,
+      "sample_n_sources": 3726,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F213": "s3://stpubdata/roman/public/1009/L4/r0100902001001001001_0002_wfi15_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1093",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F213"
+      ],
+      "nir_filters": [
+        "F213"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": 88.4006,
+      "dec_deg": 15.56163,
+      "gal_b_deg": -5.26,
+      "sample_n_sources": 1824,
+      "likely_archival_surveys": [
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F213": "s3://stpubdata/roman/public/1093/L4/r0109301001001001004_0001_wfi15_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1006",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F213"
+      ],
+      "nir_filters": [
+        "F213"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "sample_n_sources": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {
+        "F213": "s3://stpubdata/roman/public/1006/L4/r0100601001001001007_0001_wfi07_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1014",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F158"
+      ],
+      "nir_filters": [
+        "F158"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "sample_n_sources": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {
+        "F158": "s3://stpubdata/roman/public/1014/L4/r01014_p_v01001001001001_018m72x63y73_f158_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1016",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F158"
+      ],
+      "nir_filters": [
+        "F158"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "sample_n_sources": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {
+        "F158": "s3://stpubdata/roman/public/1016/L4/r01016_p_v01001001001001_202p68x73y57_f158_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1029",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F129"
+      ],
+      "nir_filters": [
+        "F129"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "sample_n_sources": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {
+        "F129": "s3://stpubdata/roman/public/1029/L4/r0102901001001002001_0002_wfi09_f129_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1032",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F129"
+      ],
+      "nir_filters": [
+        "F129"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "sample_n_sources": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {
+        "F129": "s3://stpubdata/roman/public/1032/L4/r0103201001001001001_0001_wfi07_f129_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1041",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F062",
+        "F146",
+        "F213"
+      ],
+      "nir_filters": [
+        "F213"
+      ],
+      "n_nir_filters": 1,
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "sample_n_sources": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {
+        "F062": "s3://stpubdata/roman/public/1041/L4/r0104101001001001001_0001_wfi17_f062_cat.parquet",
+        "F146": "s3://stpubdata/roman/public/1041/L4/r0104101001001002001_0001_wfi17_f146_cat.parquet",
+        "F213": "s3://stpubdata/roman/public/1041/L4/r0104101001001004001_0001_wfi07_f213_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1049",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F062"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 150.09349,
+      "dec_deg": 1.79562,
+      "gal_b_deg": 41.86,
+      "sample_n_sources": 1618,
+      "likely_archival_surveys": [
+        "NSC",
+        "UKIDSS",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F062": "s3://stpubdata/roman/public/1049/L4/r0104901001001001001_0002_wfi15_f062_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1028",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F146"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 81.49646,
+      "dec_deg": -69.58054,
+      "gal_b_deg": -32.71,
+      "sample_n_sources": 30922,
+      "likely_archival_surveys": [
+        "VMC",
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F146": "s3://stpubdata/roman/public/1028/L4/r0102803004001003001_0001_wfi16_f146_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1034",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F146"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 268.02394,
+      "dec_deg": 65.21085,
+      "gal_b_deg": 30.63,
+      "sample_n_sources": 15,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F146": "s3://stpubdata/roman/public/1034/L4/r01034_p_v01001001001001_270p65x58y39_f146_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1033",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F146"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 268.25947,
+      "dec_deg": 65.47345,
+      "gal_b_deg": 30.53,
+      "sample_n_sources": 5350,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F146": "s3://stpubdata/roman/public/1033/L4/r0103304005001003001_0002_wfi15_f146_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1083",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F146"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 303.07091,
+      "dec_deg": -19.80872,
+      "gal_b_deg": -26.35,
+      "sample_n_sources": 9060,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F146": "s3://stpubdata/roman/public/1083/L4/r0108301001001001001_0001_wfi11_f146_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1085",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F062"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 278.67195,
+      "dec_deg": 38.69994,
+      "gal_b_deg": 19.62,
+      "sample_n_sources": 1655,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F062": "s3://stpubdata/roman/public/1085/L4/r0108503005001001001_0001_wfi18_f062_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1087",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F146"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 283.71977,
+      "dec_deg": 43.14345,
+      "gal_b_deg": 17.58,
+      "sample_n_sources": 3322,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F146": "s3://stpubdata/roman/public/1087/L4/r0108701001001001002_0001_wfi15_f146_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1026",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F146"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 281.74151,
+      "dec_deg": 38.37914,
+      "gal_b_deg": 17.26,
+      "sample_n_sources": 17,
+      "likely_archival_surveys": [
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F146": "s3://stpubdata/roman/public/1026/L4/r01026_p_v01001001001001_280p38x56y64_f146_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1054",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F146"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 268.9172,
+      "dec_deg": -28.65889,
+      "gal_b_deg": -1.75,
+      "sample_n_sources": 16251,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F146": "s3://stpubdata/roman/public/1054/L4/r0105401002001001001_0001_wfi09_f146_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1059",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F062"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": 159.61695,
+      "dec_deg": -58.2983,
+      "gal_b_deg": 0.18,
+      "sample_n_sources": 4542,
+      "likely_archival_surveys": [
+        "VHS",
+        "NSC",
+        "HSCv3"
+      ],
+      "sample_catalogs_by_filter": {
+        "F062": "s3://stpubdata/roman/public/1059/L4/r0105901001001001001_0004_wfi12_f062_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1018",
+      "n_l4_catalogs_sampled": 125,
+      "filters": [
+        "F146"
+      ],
+      "nir_filters": [],
+      "n_nir_filters": 0,
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "sample_n_sources": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {
+        "F146": "s3://stpubdata/roman/public/1018/L4/r0101801003001001001_0001_wfi11_f146_cat.parquet"
+      }
+    },
+    {
+      "program_id": "1025",
+      "n_l4_catalogs_sampled": 0,
+      "filters": [],
+      "nir_filters": [],
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {}
+    },
+    {
+      "program_id": "1031",
+      "n_l4_catalogs_sampled": 0,
+      "filters": [],
+      "nir_filters": [],
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {}
+    },
+    {
+      "program_id": "1035",
+      "n_l4_catalogs_sampled": 0,
+      "filters": [],
+      "nir_filters": [],
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {}
+    },
+    {
+      "program_id": "1036",
+      "n_l4_catalogs_sampled": 0,
+      "filters": [],
+      "nir_filters": [],
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {}
+    },
+    {
+      "program_id": "1037",
+      "n_l4_catalogs_sampled": 0,
+      "filters": [],
+      "nir_filters": [],
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {}
+    },
+    {
+      "program_id": "1039",
+      "n_l4_catalogs_sampled": 0,
+      "filters": [],
+      "nir_filters": [],
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {}
+    },
+    {
+      "program_id": "1048",
+      "n_l4_catalogs_sampled": 0,
+      "filters": [],
+      "nir_filters": [],
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {}
+    },
+    {
+      "program_id": "1051",
+      "n_l4_catalogs_sampled": 0,
+      "filters": [],
+      "nir_filters": [],
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {}
+    },
+    {
+      "program_id": "1052",
+      "n_l4_catalogs_sampled": 0,
+      "filters": [],
+      "nir_filters": [],
+      "ra_deg": null,
+      "dec_deg": null,
+      "gal_b_deg": null,
+      "likely_archival_surveys": [],
+      "sample_catalogs_by_filter": {}
+    }
+  ]
+}

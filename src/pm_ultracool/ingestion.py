@@ -382,6 +382,63 @@ def load_roman_l4_catalog(
     return df
 
 
+def merge_roman_bands(
+    catalogs: list[pl.DataFrame],
+    *,
+    match_radius_arcsec: float = 0.15,
+) -> pl.DataFrame:
+    """Merge co-pointed single-band Roman L4 catalogs into one multi-band Epoch-2 table.
+
+    Uses ``astropy.coordinates.SkyCoord.match_to_catalog_sky`` to match each
+    auxiliary filter catalog onto the primary anchor catalog within
+    ``match_radius_arcsec`` and fills missing magnitude columns (``mag_f087``..``mag_f213``).
+    """
+    non_empty = [df for df in catalogs if not df.is_empty()]
+    if not non_empty:
+        return pl.DataFrame(
+            schema={
+                c: (pl.Utf8 if c == "roman_id" else pl.Int64 if c == "quality_flag" else pl.Float64)
+                for c in EPOCH2_COLUMNS
+            }
+        )
+    if len(non_empty) == 1:
+        return non_empty[0]
+
+    import astropy.units as u
+    from astropy.coordinates import SkyCoord
+
+    band_cols = ("mag_f087", "mag_f106", "mag_f129", "mag_f158", "mag_f184", "mag_f213")
+    merged = non_empty[0].clone()
+    c_anchor = SkyCoord(
+        ra=merged["ra_deg"].to_numpy() * u.deg,
+        dec=merged["dec_deg"].to_numpy() * u.deg,
+        frame="icrs",
+    )
+
+    for aux in non_empty[1:]:
+        c_aux = SkyCoord(
+            ra=aux["ra_deg"].to_numpy() * u.deg,
+            dec=aux["dec_deg"].to_numpy() * u.deg,
+            frame="icrs",
+        )
+        idx_aux, sep2d, _ = c_anchor.match_to_catalog_sky(c_aux)
+        within = sep2d < (match_radius_arcsec * u.arcsec)
+
+        updates: list[pl.Series] = []
+        for col in band_cols:
+            base_vals = merged[col].to_numpy().astype(np.float64, copy=True)
+            aux_vals = aux[col].to_numpy().astype(np.float64, copy=False)
+            matched_aux = aux_vals[idx_aux]
+            fill_mask = within & (~np.isfinite(base_vals)) & np.isfinite(matched_aux)
+            if np.any(fill_mask):
+                base_vals[fill_mask] = matched_aux[fill_mask]
+                updates.append(pl.Series(col, base_vals))
+        if updates:
+            merged = merged.with_columns(updates)
+
+    return merged
+
+
 def _safe_float(val: Any) -> float:
     try:
         if val is None or val is np.ma.masked:
@@ -436,6 +493,47 @@ def query_archival_cone(
                         "mag_h": _safe_float(row["W3_F160W"]) if "W3_F160W" in tbl.colnames else math.nan,
                         "mag_k": math.nan,
                         "mag_z": _safe_float(row["W3_F814W"]) if "W3_F814W" in tbl.colnames else math.nan,
+                    }
+                )
+            return rows
+
+        if survey_key == "VMC":
+            radius_deg = radius_arcmin / 60.0
+            adql = (
+                f"SELECT TOP {row_limit} SOURCEID, RA2000, DEC2000, KSMJD, "
+                "JAPERMAG3, KSAPERMAG3, YAPERMAG3 "
+                "FROM safcat.vmc_dr7_ksjy_V6 "
+                f"WHERE 1=CONTAINS(POINT('ICRS', RA2000, DEC2000), "
+                f"CIRCLE('ICRS', {ra_deg:.6f}, {dec_deg:.6f}, {radius_deg:.6f}))"
+            )
+            with httpx.Client(timeout=30.0, follow_redirects=True) as client:
+                resp = client.get(
+                    "https://archive.eso.org/tap_cat/sync",
+                    params={
+                        "REQUEST": "doQuery",
+                        "LANG": "ADQL",
+                        "FORMAT": "json",
+                        "QUERY": adql,
+                    },
+                )
+                resp.raise_for_status()
+            payload = resp.json()
+            for r in payload.get("data", []):
+                mjd = _safe_float(r[3])
+                epoch_jy = 2000.0 + (mjd - 51544.5) / 365.25 if math.isfinite(mjd) else 2014.0
+                rows.append(
+                    {
+                        "arch_id": f"VMC_{r[0]}",
+                        "survey": "VISTA-VMC-DR7",
+                        "ra_deg": _safe_float(r[1]),
+                        "dec_deg": _safe_float(r[2]),
+                        "epoch_jyear": epoch_jy,
+                        "sigma_ra_mas": 12.0,
+                        "sigma_dec_mas": 12.0,
+                        "mag_j": _safe_float(r[4]),
+                        "mag_h": math.nan,
+                        "mag_k": _safe_float(r[5]),
+                        "mag_z": _safe_float(r[6]),
                     }
                 )
             return rows

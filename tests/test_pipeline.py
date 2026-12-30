@@ -20,11 +20,13 @@ from pm_ultracool.cutouts import generate_cutout_gallery
 from pm_ultracool.ingestion import (
     generate_synthetic_overlap_field,
     load_roman_l4_catalog,
+    merge_roman_bands,
 )
 from pm_ultracool.model_router import ModelRouter
 from pm_ultracool.pipeline import run_benchmark_pipeline
 from pm_ultracool.vetting import (
     build_cutout_request_manifest,
+    check_candidate_novelty,
     classify_substellar_candidates,
     vet_candidates_with_router,
 )
@@ -203,3 +205,59 @@ def test_cutout_gallery_and_completeness_grid(tmp_path: Path) -> None:
     assert comp["mean_completeness_core_regime"] > 0.90
     assert (out_dir / "completeness_grid.csv").exists()
     assert (fig_dir / "completeness_heatmap.svg").exists()
+
+
+def test_merge_roman_bands_combines_single_filter_catalogs(tmp_path: Path) -> None:
+    cat_f106 = pl.DataFrame(
+        {
+            "label": [10, 11],
+            "ra": [81.10, 81.11],
+            "dec": [-69.70, -69.71],
+            "kron_abmag": [23.1, 24.0],
+            "is_extended": [False, False],
+        }
+    )
+    cat_f158 = pl.DataFrame(
+        {
+            "label": [20, 21],
+            "ra": [81.10001, 81.20],
+            "dec": [-69.70001, -69.80],
+            "kron_abmag": [22.4, 21.0],
+            "is_extended": [False, False],
+        }
+    )
+    p106 = tmp_path / "r01047_wfi18_f106_cat.parquet"
+    p158 = tmp_path / "r01047_wfi18_f158_cat.parquet"
+    cat_f106.write_parquet(p106)
+    cat_f158.write_parquet(p158)
+
+    merged = merge_roman_bands([load_roman_l4_catalog(p106), load_roman_l4_catalog(p158)])
+    assert merged.height == 2
+    assert math.isclose(merged["mag_f106"][0], 23.1, rel_tol=1e-9)
+    assert math.isclose(merged["mag_f158"][0], 22.4, rel_tol=1e-9)
+    assert math.isnan(merged["mag_f158"][1])
+
+
+def test_check_candidate_novelty_classifies_simbad_and_clear() -> None:
+    bundle = generate_synthetic_overlap_field(seed=20261229)
+    e1_reg, _ = register_local_wcs_frame(bundle.epoch1, bundle.epoch2)
+    movers = crossmatch_two_epoch(e1_reg, bundle.epoch2)
+    classified = classify_substellar_candidates(match_cpm_hosts(movers, bundle.gaia_hosts))
+
+    def _fake_simbad(ra: float, dec: float, radius: float) -> list[dict[str, str]]:
+        if abs(ra - 53.0124) < 0.01:
+            return [{"main_id": "2MASS J03320297-2743187", "otype": "BD*"}]
+        return []
+
+    def _fake_lit(ra: float, dec: float) -> list[dict[str, object]]:
+        return []
+
+    reports = check_candidate_novelty(
+        classified,
+        simbad_fetcher=_fake_simbad,
+        literature_fetcher=_fake_lit,
+    )
+    assert len(reports) == 5
+    by_id = {r["roman_id"]: r["novelty_status"] for r in reports}
+    assert by_id["ROMAN_INJ_T8_THINDISK"] == "KNOWN_SIMBAD"
+    assert by_id["ROMAN_INJ_Y1_ULTRACOLD"] == "CLEAR"

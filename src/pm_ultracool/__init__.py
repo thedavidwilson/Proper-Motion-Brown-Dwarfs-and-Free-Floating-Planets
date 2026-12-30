@@ -24,6 +24,7 @@ from pm_ultracool.ingestion import (
     list_roman_public_catalogs,
     list_roman_public_programs,
     load_roman_l4_catalog,
+    merge_roman_bands,
     query_archival_cone,
     query_gaia_dr4_cone,
 )
@@ -35,6 +36,7 @@ from pm_ultracool.kinematics import (
 )
 from pm_ultracool.vetting import (
     build_cutout_request_manifest,
+    check_candidate_novelty,
     classify_substellar_candidates,
     vet_candidates_with_router,
 )
@@ -46,6 +48,7 @@ __all__ = [
     "SyntheticFieldBundle",
     "astrometric_sigma_mas",
     "build_cutout_request_manifest",
+    "check_candidate_novelty",
     "classify_substellar_candidates",
     "compute_two_epoch_proper_motion",
     "cpm_chi2_and_projected_au",
@@ -57,6 +60,7 @@ __all__ = [
     "list_roman_public_programs",
     "load_roman_l4_catalog",
     "match_cpm_hosts",
+    "merge_roman_bands",
     "query_archival_cone",
     "query_gaia_dr4_cone",
     "reduced_proper_motion",

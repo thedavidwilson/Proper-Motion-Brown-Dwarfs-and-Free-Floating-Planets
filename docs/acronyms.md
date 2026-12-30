@@ -25,6 +25,7 @@ This page lists the astronomy, survey, instrumentation, and software acronyms us
 | **HST** | Hubble Space Telescope | 2.4 m space observatory providing 10–25 year archival optical and `WFC3-IR` baselines. |
 | **ICRS** | International Celestial Reference System | Standard quasi-inertial celestial coordinate system anchored by extragalactic radio/optical sources. |
 | **IR** | Infrared | Electromagnetic radiation longer than visible wavelengths where cool brown dwarfs and rogue planets emit most of their flux. |
+| **LMC** | Large Magellanic Cloud | Nearby dwarf satellite galaxy of the Milky Way targeted by VISTA VMC and Roman commissioning programs (`1006`, `1047`). |
 | **MAD** | Median Absolute Deviation | Robust scale estimator ($\sigma \approx 1.4826 \times \mathrm{MAD}$) used to measure residual astrometric scatter without outlier bias. |
 | **MAST** | Mikulski Archive for Space Telescopes | NASA archive operated by STScI hosting Roman, HST, JWST, and TESS public datasets. |
 | **NIR** | Near-Infrared | Wavelength regime (~0.8–2.5 µm) covered by Roman WFI, VISTA, UKIDSS, and HST WFC3-IR. |

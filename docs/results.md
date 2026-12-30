@@ -70,3 +70,22 @@ Monte Carlo injection-recovery across `36` magnitude–proper-motion grid cells 
 All `5` passing benchmark candidates have rendered three-panel blink-triplet SVGs (`Epoch 1`, `Epoch 2`, `Difference`) in `figures/cutouts/` indexed by `figures/cutouts/cutout_gallery_index.json` (`5 / 5` confirmed dipoles). Example (`ROMAN_INJ_Y1_ULTRACOLD`):
 
 ![Blink-Triplet Cutout for ROMAN_INJ_Y1_ULTRACOLD](../figures/cutouts/blink_ROMAN_INJ_Y1_ULTRACOLD.svg)
+
+## 7. Live *Roman* S3 Public Index & First Live Field Commissioning Sweep
+
+<!-- sync-assert: data/roman_overlap_index.json:n_programs_indexed=53 -->
+<!-- sync-assert: data/roman_overlap_index.json:n_programs_with_l4=44 -->
+<!-- sync-assert: data/roman_overlap_index.json:n_multiband_nir_programs=5 -->
+<!-- sync-assert: data/live_sweep_summary.json:n_roman_point_sources=2922 -->
+<!-- sync-assert: data/live_sweep_summary.json:n_pass_candidates=0 -->
+
+Scanning `s3://stpubdata/roman/public/` via `scripts/index_roman_overlaps.py` indexed **53** public *Roman* programs (**44** with `L4/*_cat.parquet` catalogs, **5** multi-band NIR programs) into [`data/roman_overlap_index.json`](../data/roman_overlap_index.json).
+
+Our first live two-epoch pipeline run (`--mode live`) cross-matched *Roman* program `1047` (`wfi18`, `F106` + `F213` merged, `2,922` point sources at $\alpha = 80.950^\circ, \delta = -69.845^\circ$) against **ESO VISTA VMC DR7** (`5,000` sources via ESO TAP) and **ESA *Gaia*** (`2,000` sources):
+
+| Live Commissioning Diagnostic | Measured Value | Interpretation |
+| :--- | :--- | :--- |
+| Local WCS tie (`203` stars) | `(-75.53, +8.11) mas` | Real Epoch-1/Epoch-2 frame offset removed before matching |
+| Residual astrometric MAD floor | `(74.38, 44.39) mas` | Elevated by dense LMC bar crowding |
+| Raw `3.5''` pairs vs. $\pm 30''$ null control | `473` vs. `545.25` mean null (`f_FP = 1.15`) | Empirically flags crowding confusion; prevents false claims |
+| Passing substellar candidates | `0` | Zero false discoveries; motivates high-latitude (`|b| > 30°`) multi-band fields |

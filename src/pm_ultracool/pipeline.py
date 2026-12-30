@@ -33,11 +33,13 @@ from pm_ultracool.ingestion import (
     generate_synthetic_overlap_field,
     list_roman_public_catalogs,
     load_roman_l4_catalog,
+    merge_roman_bands,
     query_archival_cone,
     query_gaia_dr4_cone,
 )
 from pm_ultracool.vetting import (
     build_cutout_request_manifest,
+    check_candidate_novelty,
     classify_substellar_candidates,
     vet_candidates_with_router,
 )
@@ -337,6 +339,11 @@ def main(argv: list[str] | None = None) -> int:
         default=Path("data/benchmark_cutout_manifest.json"),
         help="Cutout manifest JSON (cutouts mode)",
     )
+    parser.add_argument(
+        "--check-novelty",
+        action="store_true",
+        help="Run Stage-4 SIMBAD and arXiv/Zenodo prior-discovery clearance on passing candidates.",
+    )
     parser.add_argument("--out-dir", type=Path, default=Path("data"), help="Output directory for catalogs/JSON")
     parser.add_argument("--figures-dir", type=Path, default=Path("figures"), help="Output directory for SVG figures")
     parser.add_argument("--seed", type=int, default=20261229, help="RNG seed for benchmark/completeness mode")
@@ -383,31 +390,60 @@ def main(argv: list[str] | None = None) -> int:
         if not args.roman_uri:
             parser.error("--roman-uri is required in --mode live")
         cache = ArchiveQueryCache(args.out_dir / "cache" / "archive_cache.sqlite")
-        e2 = load_roman_l4_catalog(args.roman_uri, min_stellarity=0.80)
+        uris = [u.strip() for u in args.roman_uri.split(",") if u.strip()]
+        band_dfs = [load_roman_l4_catalog(uri, min_stellarity=0.80) for uri in uris]
+        e2 = merge_roman_bands(band_dfs)
         ra_c = float(e2["ra_deg"].median())
         dec_c = float(e2["dec_deg"].median())
-        e1 = query_archival_cone(ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=10.0, survey=args.survey, cache=cache)
-        gaia = query_gaia_dr4_cone(ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=10.0, cache=cache)
+        e1 = query_archival_cone(
+            ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=10.0, survey=args.survey, cache=cache
+        )
+        gaia_status = "ok"
+        try:
+            gaia = query_gaia_dr4_cone(ra_deg=ra_c, dec_deg=dec_c, radius_arcmin=10.0, cache=cache)
+        except Exception as exc:
+            gaia = pl.DataFrame()
+            gaia_status = f"unavailable ({type(exc).__name__})"
         e1_reg, reg_stats = register_local_wcs_frame(e1, e2)
         extra_sys = math.hypot(reg_stats.sigma_sys_ra_mas, reg_stats.sigma_sys_dec_mas) * 0.5
         movers = crossmatch_two_epoch(e1_reg, e2, extra_sys_mas=extra_sys)
-        classified = classify_substellar_candidates(match_cpm_hosts(movers, gaia))
-        print(
-            json.dumps(
-                {
-                    "mode": "live",
-                    "roman_uri": args.roman_uri,
-                    "survey": args.survey,
-                    "n_roman_point_sources": e2.height,
-                    "n_archival_sources": e1.height,
-                    "n_gaia_sources": gaia.height,
-                    "registration": asdict(reg_stats),
-                    "n_movers": movers.height,
-                    "n_classified": classified.height,
-                },
-                indent=2,
-            )
+        null_stats = run_shifted_epoch_null_control(
+            e1_reg,
+            e2,
+            n_observed_movers=movers.height,
+            extra_sys_mas=extra_sys,
         )
+        classified = classify_substellar_candidates(match_cpm_hosts(movers, gaia))
+        novelty_reports = check_candidate_novelty(classified) if args.check_novelty else []
+        args.out_dir.mkdir(parents=True, exist_ok=True)
+        if not classified.is_empty():
+            classified.write_csv(args.out_dir / "live_sweep_movers.csv")
+        live_summary = {
+            "mode": "live",
+            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "roman_uris": uris,
+            "survey": args.survey,
+            "center_ra_deg": round(ra_c, 5),
+            "center_dec_deg": round(dec_c, 5),
+            "n_roman_point_sources": e2.height,
+            "n_archival_sources": e1.height,
+            "n_gaia_sources": gaia.height,
+            "gaia_status": gaia_status,
+            "registration": asdict(reg_stats),
+            "null_control": asdict(null_stats),
+            "n_movers": movers.height,
+            "n_classified": classified.height,
+            "n_pass_candidates": (
+                classified.filter(pl.col("vet_status") == "PASS_CANDIDATE").height
+                if not classified.is_empty()
+                else 0
+            ),
+            "novelty_reports": novelty_reports,
+        }
+        (args.out_dir / "live_sweep_summary.json").write_text(
+            json.dumps(live_summary, indent=2), encoding="utf-8"
+        )
+        print(json.dumps(live_summary, indent=2))
         return 0
 
     # s3-probe mode

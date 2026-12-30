@@ -14,11 +14,13 @@
 
 | Module | Primary Entrypoints | Role |
 | :--- | :--- | :--- |
-| `ingestion.py` | `list_roman_public_catalogs`, `load_roman_l4_catalog`, `query_gaia_dr4_cone`, `generate_synthetic_overlap_field` | Public S3 catalog discovery, Parquet normalization, Gaia cone queries, and synthetic overlap-field injection |
+| `ingestion.py` | `list_roman_public_catalogs`, `load_roman_l4_catalog`, `merge_roman_bands`, `query_archival_cone`, `query_gaia_dr4_cone`, `generate_synthetic_overlap_field` | Public S3 program/L4 discovery, STScI Parquet normalization, multi-band merging, ESO/MAST/Gaia cone queries, and synthetic injection |
 | `crossmatch.py` | `register_local_wcs_frame`, `crossmatch_two_epoch`, `run_shifted_epoch_null_control`, `match_cpm_hosts` | Sigma-clipped local WCS frame tie, `astropy.coordinates.SkyCoord` two-epoch matching, four-direction $\pm 30''$ null control, and Gaia CPM companion matching |
 | `kinematics.py` | `compute_two_epoch_proper_motion`, `reduced_proper_motion`, `cpm_chi2_and_projected_au` | Tangent-plane proper motion with $\cos\bar{\delta}$ correction, reduced proper motion $H_J$, and CPM $\chi^2$ |
-| `vetting.py` | `classify_substellar_candidates`, `build_cutout_request_manifest`, `vet_candidates_with_router` | Morphology, NIR methane/water color, and $H_J$ population classification, `astrocut` manifest generation, and optional `ModelRouter` vetting |
-| `pipeline.py` | `run_benchmark_pipeline`, `run_local_parquet_pipeline`, CLI `python -m pm_ultracool.pipeline` | End-to-end four-stage runner exporting CSV/Zstd Parquet catalogs, summary JSON, cutout manifest, and vector SVG RPM diagram |
+| `vetting.py` | `classify_substellar_candidates`, `build_cutout_request_manifest`, `vet_candidates_with_router`, `check_candidate_novelty` | Morphology, NIR methane/water color, and $H_J$ classification, `astrocut` manifests, `ModelRouter` vetting, and SIMBAD/arXiv/Zenodo novelty checks |
+| `cutouts.py` | `render_blink_triplet_svg`, `fetch_live_roman_cutout`, `generate_cutout_gallery` | Three-panel blink-triplet SVG rendering, `astrocut.asdf_cut` live stamp extraction, and gallery vetting |
+| `completeness.py` | `run_completeness_grid`, `render_completeness_heatmap_svg` | Monte Carlo $C(\mathrm{F129}, \mu)$ completeness grid, effective survey volume per $\mathrm{deg}^2$, and heatmap SVG |
+| `pipeline.py` | `run_benchmark_pipeline`, `run_local_parquet_pipeline`, CLI `python -m pm_ultracool.pipeline` | End-to-end runner (`benchmark`, `local`, `live`, `s3-probe`, `cutouts`, `completeness`) |
 
 ## 3. Verification & Null Controls
 

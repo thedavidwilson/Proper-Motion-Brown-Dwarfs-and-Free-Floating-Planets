@@ -1,0 +1,38 @@
+{
+  "mode": "live",
+  "generated_at_utc": "2026-12-30T02:37:47.917635+00:00",
+  "roman_uris": [
+    "s3://stpubdata/roman/public/1047/L4/r0104701001001004001_0001_wfi18_f106_cat.parquet",
+    "s3://stpubdata/roman/public/1047/L4/r0104701001001002001_0001_wfi18_f213_cat.parquet"
+  ],
+  "survey": "VMC",
+  "center_ra_deg": 80.95011,
+  "center_dec_deg": -69.84505,
+  "n_roman_point_sources": 2922,
+  "n_archival_sources": 5000,
+  "n_gaia_sources": 2000,
+  "gaia_status": "ok",
+  "registration": {
+    "n_tie_sources": 203,
+    "delta_ra_cosdec_mas": -75.52569155974444,
+    "delta_dec_mas": 8.113069035535757,
+    "sigma_sys_ra_mas": 74.37767093003788,
+    "sigma_sys_dec_mas": 44.38686697362928
+  },
+  "null_control": {
+    "shift_arcsec": 30.0,
+    "n_observed_movers": 473,
+    "null_counts_by_shift": [
+      555,
+      533,
+      508,
+      585
+    ],
+    "mean_null_movers": 545.25,
+    "false_pairing_fraction": 1.1527484143763214
+  },
+  "n_movers": 473,
+  "n_classified": 473,
+  "n_pass_candidates": 0,
+  "novelty_reports": []
+}
